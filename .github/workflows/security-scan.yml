@@ -23,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Install Strix
-        run: pipx install strix-agent
+        run: pipx install strix-agent==1.7.0
       - name: Run scan
         env:
           STRIX_LLM: ${{ secrets.STRIX_LLM }}
