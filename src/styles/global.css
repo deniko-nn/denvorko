@@ -416,14 +416,6 @@ a.row:hover h3 { color: var(--link); }
 .notfound .big { font-family: var(--font-display); color: var(--accent); font-size: clamp(3rem, 12vw, 7rem); font-weight: 500; line-height: 1; }
 
 /* ---------- Анимации ---------- */
-/* Фон FaultyTerminal (пробный): тот же слой, что и у Topography */
-.faulty-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
-.faulty-bg.is-ready { opacity: 0.6; }
-.faulty-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 40%, transparent), color-mix(in srgb, var(--bg) 22%, transparent) 40%, color-mix(in srgb, var(--bg) 50%, transparent)); }
-/* Фон Topography: фиксированный слой под всем содержимым */
-.topo-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
-.topo-bg.is-ready { opacity: 0.25; }
-.topo-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 40%, transparent), color-mix(in srgb, var(--bg) 22%, transparent) 40%, color-mix(in srgb, var(--bg) 50%, transparent)); }
 
 /* Скрыто до старта GSAP; если скрипт не загрузился, через 3 секунды всё показывается само */
 .js .split-parent:not(.split-ready) { visibility: hidden; animation: show-fallback-v 0.01s 3s forwards; }
@@ -450,7 +442,7 @@ a.row:hover h3 { color: var(--link); }
     --text: #000; --muted: #333; --accent: #0b6657; --link: #0b6657; --grid: transparent;
   }
   body { font-size: 11pt; background: #fff; color: #000; }
-  .topo-bg, .faulty-bg, .site-footer, .cta, .btn-row, .skip, .no-print, .page-hero::before { display: none !important; }
+  .site-footer, .cta, .btn-row, .skip, .no-print, .page-hero::before { display: none !important; }
   .section, .page-hero { padding-block: 16pt; }
   .section--alt { background: #fff; border: 0; }
   a { color: #000; text-decoration: none; }
@@ -469,15 +461,6 @@ a.row:hover h3 { color: var(--link); }
 .grid-lines i { top: 0; bottom: 0; width: 1px; }
 .grid-lines b { left: 0; right: 0; height: 1px; }
 @media (max-width: 720px) { .grid-lines i:nth-child(odd) { display: none; } }
-
-/* Глитч-полоса поверх страницы */
-.glitch-wipe { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 80; pointer-events: none; }
-
-/* Вступление: занавес до загрузки скрипта и частицы */
-html.intro-pending::before { content: ""; position: fixed; inset: 0; z-index: 95; background: var(--bg); animation: curtain-off 0.01s 3.5s forwards; }
-@keyframes curtain-off { to { opacity: 0; visibility: hidden; } }
-.intro-curtain { position: fixed; inset: 0; z-index: 95; background: var(--bg); pointer-events: none; }
-.intro-curtain canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* Верхний HUD */
 .hud-top {
@@ -545,13 +528,6 @@ html.menu-open body { overflow: hidden; }
 .slide .btn-row { margin-top: 6px; }
 .slide-title { font-family: var(--font-display); font-weight: 300; text-transform: uppercase; letter-spacing: 0.15em; font-size: clamp(1.5rem, 0.9rem + 2.5vw, 2.9rem); line-height: 1.22; }
 .slide__text { color: var(--muted); font-weight: 300; max-width: 46ch; }
-.glitch-in { animation: glitch-in 0.5s steps(1, end) both; }
-@keyframes glitch-in {
-  0% { filter: drop-shadow(5px 0 rgba(255, 40, 80, 0.7)) drop-shadow(-5px 0 rgba(0, 220, 255, 0.7)); transform: translateX(-6px); }
-  25% { filter: drop-shadow(-3px 0 rgba(255, 40, 80, 0.6)) drop-shadow(3px 0 rgba(0, 220, 255, 0.6)); transform: translateX(4px); }
-  50% { filter: drop-shadow(2px 0 rgba(255, 40, 80, 0.4)) drop-shadow(-2px 0 rgba(0, 220, 255, 0.4)); transform: none; }
-  100% { filter: none; transform: none; }
-}
 
 /* Плашка 01 — 04 */
 .hero-pager { display: inline-flex; align-items: center; gap: 14px; padding: 16px 32px; font-family: var(--font-display); letter-spacing: 0.22em; font-size: 0.95rem; color: var(--muted); background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 6px); }
@@ -629,7 +605,7 @@ html.menu-open body { overflow: hidden; }
 html.motion-off *, html.motion-off *::before, html.motion-off *::after { animation: none !important; transition: none !important; }
 html.motion-off .grid-lines { opacity: 0.6; }
 @media (prefers-reduced-motion: reduce) { .wf__idle { animation: none; transform: rotateY(-10deg) rotateX(5deg); } .hud-wave .wave { animation: none; transform: scaleY(0.6); } }
-@media print { .grid-lines, .glitch-wipe, .intro-curtain, .hud-top, .menu, .hero-hud { display: none !important; } }
+@media print { .grid-lines, .hud-top, .menu, .hero-hud { display: none !important; } }
 
 /* на телефоне нижняя строка первого экрана не нужна: ссылки есть в меню и подвале */
 @media (max-width: 959px) { .hero-hud { display: none; } }
@@ -667,7 +643,7 @@ html.motion-off .grid-lines { opacity: 0.6; }
 /* Карусель проектов на главной (React Bits CircularCarousel) */
 .project-carousel { position: relative; height: clamp(430px, 56vw, 580px); color: var(--text); }
 
-/* Карточки проектов (React Bits ReflectiveCard) */
+/* Карточки проектов */
 .pcards { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .pcard { position: relative; display: block; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 /* жёлтые уголки, как у формы и панелей сайта */
@@ -676,12 +652,13 @@ html.motion-off .grid-lines { opacity: 0.6; }
 .pcard::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
 @media (hover: hover) and (pointer: fine) { .pcard:hover::before, .pcard:hover::after { width: 34px; height: 34px; } }
 .pcard:hover { text-decoration: none; }
-.pcard .reflective-card { margin-inline: auto; }
+.pcard__panel { height: 500px; padding: 22px; background: #090c1c; border: 1px solid rgba(190, 200, 255, 0.22); transition: border-color 0.3s; }
+@media (hover: hover) and (pointer: fine) { .pcard:hover .pcard__panel { border-color: var(--accent); } }
 .pcard__content { display: flex; flex-direction: column; height: 100%; gap: 12px; }
 .pcard__kind { align-self: flex-start; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .pcard__cover { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 22%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
-.pcard__title { font-family: var(--font-display); font-weight: 500; font-size: 1.12rem; line-height: 1.3; letter-spacing: 0.02em; text-transform: none; color: var(--rc-ink, var(--text)); text-wrap: balance; }
-.pcard__short { margin: 0; color: var(--rc-muted, var(--muted)); font-size: 0.92rem; line-height: 1.5; }
+.pcard__title { font-family: var(--font-display); font-weight: 500; font-size: 1.12rem; line-height: 1.3; letter-spacing: 0.02em; text-transform: none; color: var(--text); text-wrap: balance; }
+.pcard__short { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 .pcard__more { display: inline-flex; align-items: center; gap: 12px; margin-top: auto; color: var(--accent); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; }
 .pcard__more svg { width: 30px; height: 10px; transition: transform 0.3s; }
 @media (hover: hover) and (pointer: fine) { .pcard:hover .pcard__more svg { transform: translateX(6px); } }

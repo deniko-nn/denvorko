@@ -5,10 +5,9 @@
 | Библиотека | Где на сайте |
 |---|---|
 | **GSAP** (`gsap.ts`) | Сборка слоёв каркасной модели и «разлёт» слоёв при смене слайда (`WireframeScene.tsx`); прорисовка линий шагов при прокрутке (`components/ui.tsx`) |
-| **React Bits** (`reactbits/`) | `SplitText`: заголовки слайдов появляются по буквам. `Magnet`: главная кнопка. `SpotlightCard`: блок призыва к действию. `Topography` (WebGL): фон всех страниц. `CircularCarousel`: карусель «Мои проекты» на главной, клик ведёт на страницу проекта (`ProjectCarousel.tsx`). `ReflectiveCard`: металлические карточки проектов на странице «Мои проекты» (`ProjectCard.tsx`). `ScrollReveal`: «манифест» на главной, слова проявляются при прокрутке (`Statement.tsx`). `TextType`: печатающаяся строка вариантов задач на странице контактов (`TypedLine.tsx`). Фраза про чайник в секции «Со мной просто договориться» набирается как на печатной машинке (`TypedQuote.tsx`, на TextType) |
+| **React Bits** (`reactbits/`) | `SplitText`: заголовки слайдов появляются по буквам. `Magnet`: главная кнопка. `SpotlightCard`: блок призыва к действию. `CircularCarousel`: карусель «Мои проекты» на главной, клик ведёт на страницу проекта (`ProjectCarousel.tsx`). `ScrollReveal`: «манифест» на главной, слова проявляются при прокрутке (`Statement.tsx`). `TextType`: печатающаяся строка вариантов задач на странице контактов (`TypedLine.tsx`). Фраза про чайник в секции «Со мной просто договориться» набирается как на печатной машинке (`TypedQuote.tsx`, на TextType) |
 | **Framer Motion** | Смена страниц и слайдов, меню на весь экран (`Layout.tsx`, `TopBar.tsx`, `HeroSlider.tsx`), подъём карточек (`HoverLift.tsx`) |
 | **React Spring** | Наклон каркасной модели за курсором (`WireframeScene.tsx`) |
-| **Canvas 2D** (свой код) | Глитч-полоса при переходах и открытии меню (`GlitchWipe.tsx`), вступление с частицами (`IntroParticles.tsx`) |
 | **React Transition Group** | Сообщение после отправки формы (`Contact.tsx`) |
 
 Переключатель «волна» в шапке отключает все анимации (хранится в `localStorage`, логика в `motion.ts`).

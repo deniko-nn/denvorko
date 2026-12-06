@@ -3,7 +3,6 @@ import { AnimatePresence, m } from 'framer-motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { setMotionOff, useMotionOff } from '../animations/motion'
 import { nav, site } from '../data/site'
-import { playGlitchWipe } from './GlitchWipe'
 
 /** Волна: переключатель анимаций сайта (вкл/выкл). Анимированная, пока движение включено. */
 function MotionToggle() {
@@ -32,7 +31,7 @@ export function TopBar() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
-  const toggle = () => { playGlitchWipe(1); setOpen((v) => !v) }
+  const toggle = () => { setOpen((v) => !v) }
   const items = [{ to: '/', label: 'Главная' }, ...nav]
 
   return (

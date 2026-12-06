@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom'
 import Magnet from '../animations/reactbits/Magnet'
 import SplitText from '../animations/reactbits/SplitText'
 import { site } from '../data/site'
-import { playGlitchWipe } from './GlitchWipe'
 import { ScrollTrigger } from '../animations/gsap'
 import { WireframeScene } from './WireframeScene'
 
@@ -57,7 +56,6 @@ export function HeroSlider() {
     setDir(d)
     setI((n + slides.length) % slides.length)
     setGlitch((g) => g + 1)
-    playGlitchWipe(d as 1 | -1)
   }, [])
 
   return (
@@ -85,7 +83,7 @@ export function HeroSlider() {
               const active = n === i
               const Tag = n === 0 ? 'h1' : 'h2'
               return (
-                <m.div key={n} className={`slide${active ? ' glitch-in' : ''}`} aria-hidden={!active} inert={!active}
+                <m.div key={n} className={`slide`} aria-hidden={!active} inert={!active}
                   initial={false} animate={{ opacity: active ? 1 : 0, x: active ? 0 : -24 * dir }} transition={{ duration: 0.35 }}
                   style={{ visibility: active ? 'visible' : 'hidden' }}>
                   {active

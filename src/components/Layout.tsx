@@ -2,12 +2,8 @@ import { useEffect, useRef } from 'react'
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from 'framer-motion'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { Footer } from './Footer'
-import { GlitchWipe, playGlitchWipe } from './GlitchWipe'
 import { GridLines } from './GridLines'
-import { IntroParticles } from './IntroParticles'
 import { TopBar } from './TopBar'
-import { TopographyBackground } from './TopographyBackground'
-import { ButtonFx } from './ButtonFx'
 
 const scrollToLocation = (hash: string) => {
   const el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
@@ -16,8 +12,7 @@ const scrollToLocation = (hash: string) => {
 }
 
 /**
- * Каркас всех страниц: фон Topography, сетка, HUD-шапка, глитч-полоса при переходах.
- * Смена страниц: старая гаснет, поверх пролетает глитч-полоса, новая появляется.
+ * Каркас всех страниц: сетка, HUD-шапка. Смена страниц: старая плавно гаснет, новая появляется.
  */
 export function Layout() {
   const outlet = useOutlet()
@@ -27,8 +22,7 @@ export function Layout() {
   hashRef.current = hash
 
   useEffect(() => {
-    if (prevPath.current !== pathname) playGlitchWipe(1)
-    else scrollToLocation(hash) // якорь на той же странице
+    if (prevPath.current === pathname) scrollToLocation(hash) // якорь на той же странице
     prevPath.current = pathname
   }, [pathname, hash])
 
@@ -40,11 +34,7 @@ export function Layout() {
   return (
     <LazyMotion features={domAnimation}>
     <MotionConfig reducedMotion="user">
-      <IntroParticles />
-      <TopographyBackground />
-      <ButtonFx />
       <GridLines />
-      <GlitchWipe />
       <a className="skip" href="#main">Перейти к содержимому</a>
       <TopBar />
       <main id="main">
