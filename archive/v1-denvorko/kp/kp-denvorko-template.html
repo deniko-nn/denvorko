@@ -1,0 +1,306 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>КП denvorko</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jura:wght@300;500;700&family=Nunito+Sans:wght@300;400;600;700&display=swap&subset=cyrillic">
+<style id="kp-css">
+:root{
+  --bg:#05070f; --panel:#0a0e1b; --fg:#eceffa; --muted:#9aa0b8; --line:rgba(190,200,255,.17);
+  --acc:#ffe11a; --acc-ink:#05070f; --ok:#7dffb2;
+  --display:'Jura','Nunito Sans',system-ui,sans-serif; --body:'Nunito Sans',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);margin:0;
+  padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.bar p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;flex:1 1 280px;min-width:0}
+.bar b{color:var(--fg);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12px var(--display);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--fg);background:transparent;border:1px solid var(--line);padding:10px 14px;border-radius:0}
+button:hover{border-color:var(--acc);color:var(--acc)}
+button.pri{background:var(--fg);color:var(--acc-ink);border:0;border-left:4px solid var(--acc);padding-left:12px}
+button.pri:hover{background:var(--acc);color:var(--acc-ink)}
+button:focus-visible,[contenteditable]:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.msg{font-size:12px;color:var(--ok);min-height:1em}
+
+/* slide */
+.slide{container-type:inline-size;position:relative;aspect-ratio:16/9;width:100%;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.in{position:absolute;inset:0;padding:4.2cqw 5cqw 7cqw;display:flex;flex-direction:column;font-size:1.35cqw;line-height:1.5}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/12.5cqw 100%,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/12.5cqw 100%;opacity:.28}
+.slide::after{content:"";position:absolute;right:-8cqw;top:-10cqw;width:34cqw;height:34cqw;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 4cqw rgba(190,200,255,.04),0 0 0 8cqw rgba(190,200,255,.03);pointer-events:none}
+.in>*{position:relative;z-index:1}
+[contenteditable]{outline:none;border-radius:0}
+[contenteditable]:hover{background:rgba(255,225,26,.06)}
+[contenteditable]:focus{background:rgba(255,225,26,.1)}
+.disp{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.mut{color:var(--muted)}
+.acc{color:var(--acc)}
+.kick{font-family:var(--display);text-transform:uppercase;letter-spacing:.28em;font-size:1.05cqw;color:var(--acc);margin:0 0 1cqw}
+h2{margin:0 0 2cqw;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:3.6cqw;line-height:1.05}
+
+/* footer */
+.foot{position:absolute;left:5cqw;right:5cqw;bottom:2.2cqw;display:flex;justify-content:space-between;align-items:center;gap:2cqw;font-family:var(--display);text-transform:uppercase;letter-spacing:.2em;font-size:.95cqw;color:var(--muted);border-top:1px solid var(--line);padding-top:1.1cqw;z-index:2}
+.foot b{color:var(--fg);font-weight:700}
+.foot span:nth-child(2){color:var(--acc)}
+
+/* cover */
+.cover .top{display:flex;justify-content:space-between;align-items:flex-start;gap:3cqw}
+.logo{display:flex;align-items:center;gap:1.1cqw;font-family:var(--display);font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:1.7cqw}
+.logo i{width:1.5cqw;height:1.5cqw;background:var(--acc);display:block}
+.cover .mail{font-size:1.2cqw;color:var(--muted);text-align:right}
+.cover .main{margin:auto 0 2cqw}
+.cover h1{margin:0;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.98;font-size:8cqw}
+.cover h1 span{display:block}
+.cover .sub{margin:2cqw 0 0;font-size:1.9cqw;font-weight:300;max-width:60cqw;color:var(--fg)}
+.cover .meta{display:flex;gap:4cqw;margin-top:2.4cqw;border-top:1px solid var(--line);padding-top:1.3cqw}
+.cover .meta div{display:flex;flex-direction:column;gap:.3cqw}
+.cover .meta small{font-family:var(--display);text-transform:uppercase;letter-spacing:.22em;font-size:.95cqw;color:var(--muted)}
+.cover .meta span{font-size:1.5cqw}
+
+/* estimate */
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--display);text-transform:uppercase;letter-spacing:.18em;font-size:.95cqw;font-weight:500;color:var(--muted);text-align:left;padding:0 1cqw 1cqw;border-bottom:1px solid var(--line)}
+td{padding:1.05cqw 1cqw;border-bottom:1px solid var(--line);vertical-align:top;font-size:1.3cqw}
+td.n{width:4cqw;color:var(--acc);font-family:var(--display);font-weight:700}
+td.q,th.q{width:8cqw;text-align:right}
+td.s,th.s{width:15cqw;text-align:right;font-family:var(--display);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+td.nm{width:25cqw;font-weight:600}
+td.x{width:0;padding:0;border:0;position:relative}
+tr.total td{border-bottom:0;border-top:2px solid var(--acc);padding-top:1.4cqw;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:1.8cqw}
+tr.total td.s{color:var(--acc);font-size:2.1cqw}
+.cur{display:inline}
+.rm,.add{font-size:.9cqw;padding:.4cqw .7cqw;line-height:1}
+.rm{position:absolute;left:.6cqw;top:1.2cqw;border-color:transparent;color:var(--muted)}
+.add{margin-top:1.2cqw;align-self:flex-start}
+
+/* gantt */
+.gantt{display:flex;flex-direction:column;border:1px solid var(--line);background:rgba(10,14,27,.7)}
+.grow{display:grid;grid-template-columns:20cqw 1fr 13cqw;align-items:center;border-bottom:1px solid var(--line);min-height:3.3cqw}
+.grow:last-child{border-bottom:0}
+.grow>.lab{padding:.6cqw 1.2cqw;font-weight:600;font-size:1.25cqw;border-right:1px solid var(--line);align-self:stretch;display:flex;align-items:center}
+.track{position:relative;display:grid;align-self:stretch;padding:.8cqw 0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--d) - 1px),var(--line) calc(100%/var(--d) - 1px) calc(100%/var(--d)))}
+.bar2{height:1.7cqw;background:var(--acc);color:var(--acc-ink);border-radius:.9cqw;font-size:.95cqw;font-family:var(--display);font-weight:700;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;align-self:center}
+.bar2.m{background:transparent;color:var(--acc);justify-content:flex-start;overflow:visible;border:0;position:relative}
+.bar2.m::before{content:"";width:1.3cqw;height:1.3cqw;background:var(--acc);transform:rotate(45deg);flex:none;margin-right:.7cqw}
+.ghead .track{padding:.5cqw 0}
+.ghead .lab{font-family:var(--display);text-transform:uppercase;letter-spacing:.18em;font-size:.95cqw;color:var(--muted);font-weight:500}
+.dn{font-family:var(--display);font-size:.9cqw;color:var(--muted);text-align:center}
+.ctl{display:flex;gap:.3cqw;align-items:center;padding:0 .6cqw;font-size:.9cqw;color:var(--muted);flex-wrap:nowrap}
+.ctl input{width:3.8cqw;min-width:0;font:600 1cqw var(--display);color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:.3cqw 0;border-radius:0;text-align:center}
+.ctl label{display:flex;align-items:center;gap:.2cqw;white-space:nowrap}
+.ctl input[type=checkbox]{width:auto}
+.ctl button{padding:.3cqw .5cqw;font-size:.8cqw}
+.gnote{margin-top:1.2cqw;display:flex;gap:1.5cqw;align-items:center;font-size:1.05cqw;color:var(--muted)}
+.gnote input{width:4cqw;font:600 1.05cqw var(--display);color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:.3cqw;text-align:center;border-radius:0}
+
+/* requisites */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:3cqw;min-height:0}
+.card{border:1px solid var(--line);background:rgba(10,14,27,.75);padding:2cqw;border-left:.35cqw solid var(--acc)}
+.card h3{margin:0 0 1.2cqw;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:1.3cqw}
+.kv{display:grid;grid-template-columns:11cqw 1fr;gap:.55cqw 1.2cqw;font-size:1.2cqw}
+.kv dt{color:var(--muted);font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:.95cqw;padding-top:.15cqw}
+.kv dd{margin:0}
+.terms{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.1cqw;font-size:1.2cqw}
+.terms li{display:grid;grid-template-columns:2.4cqw 1fr;gap:.8cqw}
+.terms li::before{content:attr(data-i);font-family:var(--display);font-weight:700;color:var(--acc)}
+.sign{margin-top:auto;display:flex;gap:3cqw;font-size:1.1cqw;color:var(--muted)}
+.sign div{flex:1;border-top:1px solid var(--line);padding-top:.6cqw}
+
+@media (max-width:640px){ .bar button{flex:1 1 auto} }
+@media print{
+  @page{size:297mm 167mm;margin:0}
+  body{padding:0}.wrap{gap:0;max-width:none}
+  [data-ui]{display:none!important}
+  .slide{border:0;break-after:page;width:100vw}
+}
+</style>
+
+<div class="wrap">
+  <div class="bar" data-ui>
+    <p><b>Шаблон КП.</b> Всё, что подсвечивается жёлтым при наведении, можно править кликом. Строки сметы и этапы — кнопками «+». Сейчас стоят <b>примерные данные</b> — замените их своими. Правки сохраняются в этом браузере.</p>
+    <div class="btns">
+      <button class="pri" id="exp">Скачать файл КП</button>
+      <button id="rst">Сбросить к шаблону</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+
+  <div id="deck"></div>
+</div>
+
+<script>
+(function(){
+  var KEY='kp-denvorko-v1';
+  var DEF={
+    f:{
+      mail:'hello@denvorko.com', t1:'Коммерческое', t2:'предложение',
+      sub:'Разработка сайта-визитки для компании «Название клиента»',
+      date:'01.12.2026', client:'Название клиента', num:'КП-001', valid:'14 дней',
+      cur:'₽',
+      est_k:'Смета', est_h:'Что входит в стоимость', est_note:'Стоимость указана без учёта хостинга и домена.',
+      gan_k:'Этапы', gan_h:'План работ по дням', gan_note:'Сроки отсчитываются от даты предоплаты и получения материалов.',
+      req_k:'Реквизиты', req_h:'Исполнитель и условия',
+      r1l:'Исполнитель', r1v:'ФИО / ИП «Фамилия И. О.»',
+      r2l:'ИНН', r2v:'000000000000',
+      r3l:'Расчётный счёт', r3v:'00000 000 0 0000 0000000',
+      r4l:'Банк', r4v:'Название банка',
+      r5l:'БИК', r5v:'000000000',
+      r6l:'Email', r6v:'hello@denvorko.com',
+      r7l:'Telegram', r7v:'@denvorko',
+      tt:'Условия работы',
+      c1:'Предоплата 50% — старт работ, остаток — после согласования результата.',
+      c2:'Две итерации правок включены в стоимость, дальше — по согласованию.',
+      c3:'Исходники и доступы передаются клиенту после финальной оплаты.',
+      c4:'Гарантийная поддержка после запуска — 30 дней.',
+      sg1:'Исполнитель', sg2:'Заказчик',
+      brand:'denvorko', copy:'Copyright © 2026'
+    },
+    rows:[
+      {n:'Дизайн-концепция',d:'Структура, стиль, адаптив под телефон и компьютер',q:'1',s:'40000'},
+      {n:'Вёрстка и анимации',d:'Страницы на React, плавные эффекты, быстрая загрузка',q:'5 стр.',s:'70000'},
+      {n:'Тексты и SEO',d:'Продающие тексты, мета-теги, разметка, карта сайта',q:'1',s:'25000'},
+      {n:'Форма заявок',d:'Форма обратной связи с защитой и уведомлением на почту',q:'1',s:'15000'}
+    ],
+    days:14,
+    stages:[
+      {t:'Бриф и структура',s:1,l:2,m:false},
+      {t:'Дизайн',s:3,l:4,m:false},
+      {t:'Утверждаем',s:7,l:1,m:true},
+      {t:'Вёрстка',s:8,l:4,m:false},
+      {t:'Запуск и проверка',s:12,l:3,m:false}
+    ]
+  };
+  var S;
+  try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+  if(!S||!S.f||!S.rows||!S.stages){S=JSON.parse(JSON.stringify(DEF))}
+  for(var k in DEF.f){if(!(k in S.f))S.f[k]=DEF.f[k]}
+
+  var tmr;
+  function save(){clearTimeout(tmr);tmr=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function F(k,tag,cls){return '<'+(tag||'span')+' class="'+(cls||'')+'" contenteditable="plaintext-only" spellcheck="false" data-f="'+k+'">'+esc(S.f[k])+'</'+(tag||'span')+'>'}
+  function num(s){var v=parseFloat(String(s).replace(/\s| /g,'').replace(',','.').replace(/[^\d.\-]/g,''));return isNaN(v)?0:v}
+  function fmt(n){return n.toLocaleString('ru-RU')}
+  function foot(n,sec){return '<div class="foot"><span><b>'+F('brand')+'</b></span><span>'+n+' / 4</span><span>'+F('copy')+'</span><span>'+sec+'</span></div>'}
+
+  function render(){
+    var r=S.rows.map(function(x,i){return '<tr data-i="'+i+'"><td class="n">'+String(i+1).padStart(2,'0')+'</td>'+
+      '<td class="nm" contenteditable="plaintext-only" data-c="n" spellcheck="false">'+esc(x.n)+'</td>'+
+      '<td contenteditable="plaintext-only" data-c="d" class="mut" spellcheck="false">'+esc(x.d)+'</td>'+
+      '<td class="q" contenteditable="plaintext-only" data-c="q" spellcheck="false">'+esc(x.q)+'</td>'+
+      '<td class="s" contenteditable="plaintext-only" data-c="s" spellcheck="false">'+esc(x.s)+'</td>'+
+      '<td class="x" data-ui><button class="rm" data-rm="'+i+'" title="Удалить строку" aria-label="Удалить строку">✕</button></td></tr>'}).join('');
+    var D=S.days, head='<div class="grow ghead"><div class="lab">Этап</div><div class="track" style="--d:'+D+';grid-template-columns:repeat('+D+',1fr)">'+
+      Array.from({length:D},function(_,i){return '<div class="dn">'+(i+1)+'</div>'}).join('')+'</div><div class="ctl" data-ui>старт · дни</div></div>';
+    var g=S.stages.map(function(x,i){
+      var st=Math.max(1,Math.min(D,x.s)), ln=Math.max(1,Math.min(D-st+1,x.l));
+      return '<div class="grow"><div class="lab" contenteditable="plaintext-only" spellcheck="false" data-st="'+i+'" data-k="t">'+esc(x.t)+'</div>'+
+        '<div class="track" style="--d:'+D+';grid-template-columns:repeat('+D+',1fr)"><div class="bar2'+(x.m?' m':'')+'" style="grid-column:'+st+' / span '+(x.m?Math.min(3,D-st+1):ln)+'">'+(x.m?'':ln+' дн.')+'</div></div>'+
+        '<div class="ctl" data-ui><input type="number" min="1" max="'+D+'" value="'+st+'" data-st="'+i+'" data-k="s" aria-label="День начала"><input type="number" min="1" max="'+D+'" value="'+ln+'" data-st="'+i+'" data-k="l" aria-label="Длительность, дней">'+
+        '<label title="Веха"><input type="checkbox" data-st="'+i+'" data-k="m"'+(x.m?' checked':'')+' aria-label="Веха">◆</label><button data-rs="'+i+'" aria-label="Удалить этап">✕</button></div></div>'}).join('');
+
+    document.getElementById('deck').innerHTML=
+    '<div style="display:flex;flex-direction:column;gap:20px">'+
+    /* 1 cover */
+    '<section class="slide cover"><div class="in">'+
+      '<div class="top"><div class="logo"><i></i>'+F('brand')+'</div><div class="mail">'+F('mail')+'</div></div>'+
+      '<div class="main"><h1><span>'+F('t1')+'</span><span class="acc">'+F('t2')+'</span></h1>'+
+      '<p class="sub">'+F('sub')+'</p>'+
+      '<div class="meta"><div><small>Заказчик</small>'+F('client')+'</div><div><small>Номер</small>'+F('num')+'</div><div><small>Дата</small>'+F('date')+'</div><div><small>Действует</small>'+F('valid')+'</div></div></div>'+
+    '</div>'+foot(1,'Титул')+'</section>'+
+    /* 2 estimate */
+    '<section class="slide"><div class="in">'+
+      '<p class="kick">'+F('est_k')+'</p><h2>'+F('est_h')+'</h2>'+
+      '<table><thead><tr><th>№</th><th>Наименование</th><th>Описание</th><th class="q">Кол-во</th><th class="s">Сумма</th><th data-ui style="width:0;padding:0;border:0"></th></tr></thead><tbody>'+r+
+      '<tr class="total"><td></td><td colspan="3">Итого</td><td class="s"><span id="tot">0</span> '+F('cur','span','cur')+'</td><td class="x" data-ui></td></tr></tbody></table>'+
+      '<button class="add" data-ui id="addrow">+ Добавить строку</button>'+
+      '<p class="mut" style="margin:auto 0 0;font-size:1.1cqw">'+F('est_note')+'</p>'+
+    '</div>'+foot(2,'Смета')+'</section>'+
+    /* 3 stages */
+    '<section class="slide"><div class="in">'+
+      '<p class="kick">'+F('gan_k')+'</p><h2>'+F('gan_h')+'</h2>'+
+      '<div class="gantt">'+head+g+'</div>'+
+      '<div class="gnote"><span>'+F('gan_note')+'</span><span data-ui style="margin-left:auto;display:flex;gap:.8cqw;align-items:center"><label>Дней в плане <input type="number" min="5" max="60" value="'+D+'" id="days"></label><button id="addst">+ Этап</button></span></div>'+
+    '</div>'+foot(3,'Этапы')+'</section>'+
+    /* 4 requisites */
+    '<section class="slide"><div class="in">'+
+      '<p class="kick">'+F('req_k')+'</p><h2>'+F('req_h')+'</h2>'+
+      '<div class="two"><div class="card"><h3>Реквизиты</h3><dl class="kv">'+
+        [1,2,3,4,5,6,7].map(function(i){return '<dt>'+F('r'+i+'l')+'</dt><dd>'+F('r'+i+'v')+'</dd>'}).join('')+
+      '</dl></div><div style="display:flex;flex-direction:column;gap:2cqw"><div class="card"><h3>'+F('tt')+'</h3><ul class="terms">'+
+        [1,2,3,4].map(function(i){return '<li data-i="0'+i+'">'+F('c'+i,'span')+'</li>'}).join('')+
+      '</ul></div><div class="sign"><div>'+F('sg1')+'</div><div>'+F('sg2')+'</div></div></div></div>'+
+    '</div>'+foot(4,'Реквизиты')+'</section>'+
+    '</div>';
+    total();
+  }
+  function total(){var t=S.rows.reduce(function(a,x){return a+num(x.s)},0);var e=document.getElementById('tot');if(e)e.textContent=fmt(t)}
+
+  var deck=document.getElementById('deck');
+  deck.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.dataset.f!==undefined){S.f[t.dataset.f]=t.textContent;
+      /* keep other copies of brand/copyright in sync */
+      if(t.dataset.f==='brand'||t.dataset.f==='copy'){deck.querySelectorAll('[data-f="'+t.dataset.f+'"]').forEach(function(o){if(o!==t)o.textContent=t.textContent})}
+    }else if(t.dataset.c){var i=+t.closest('tr').dataset.i;S.rows[i][t.dataset.c]=t.textContent;if(t.dataset.c==='s')total()}
+    else if(t.dataset.st!==undefined&&t.dataset.k==='t'&&t.isContentEditable){S.stages[+t.dataset.st].t=t.textContent}
+    else if(t.dataset.st!==undefined&&t.tagName==='INPUT'){return}
+    else if(t.id==='days'){return}
+    save();
+  });
+  deck.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.id==='days'){S.days=Math.max(5,Math.min(60,+t.value||14));save();render();return}
+    if(t.tagName==='INPUT'&&t.dataset.st!==undefined){
+      var s=S.stages[+t.dataset.st],k=t.dataset.k;
+      if(k==='m')s.m=t.checked;else s[k]=Math.max(1,Math.min(S.days,Math.round(+t.value)||1));
+      save();render();
+    }
+  });
+  deck.addEventListener('focusout',function(e){
+    var t=e.target;
+    if(t.dataset&&t.dataset.c==='s'){var v=num(t.textContent);if(t.textContent.trim()!==''){t.textContent=fmt(v);S.rows[+t.closest('tr').dataset.i].s=String(v);total();save()}}
+  });
+  deck.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.rm!==undefined){S.rows.splice(+b.dataset.rm,1);save();render()}
+    else if(b.id==='addrow'){S.rows.push({n:'Новая позиция',d:'Описание работ',q:'1',s:'0'});save();render()}
+    else if(b.dataset.rs!==undefined){S.stages.splice(+b.dataset.rs,1);save();render()}
+    else if(b.id==='addst'){var last=S.stages[S.stages.length-1];var st=last?Math.min(S.days,last.s+last.l):1;S.stages.push({t:'Новый этап',s:st,l:2,m:false});save();render()}
+  });
+  /* plain-text paste */
+  deck.addEventListener('paste',function(e){var t=e.target;if(t.isContentEditable&&!('plaintext-only' in {})){}});
+
+  var msg=document.getElementById('msg');
+  function say(s){msg.textContent=s;setTimeout(function(){msg.textContent=''},4000)}
+  document.getElementById('rst').addEventListener('click',function(){
+    if(this.dataset.armed){S=JSON.parse(JSON.stringify(DEF));try{localStorage.removeItem(KEY)}catch(e){}render();this.textContent='Сбросить к шаблону';delete this.dataset.armed;say('Шаблон восстановлен');return}
+    this.dataset.armed='1';this.textContent='Точно сбросить?';var b=this;setTimeout(function(){delete b.dataset.armed;b.textContent='Сбросить к шаблону'},3500);
+  });
+  document.getElementById('exp').addEventListener('click',async function(){
+    var c=deck.cloneNode(true);
+    c.querySelectorAll('[data-ui]').forEach(function(n){n.remove()});
+    c.querySelectorAll('[contenteditable]').forEach(function(n){n.removeAttribute('contenteditable');n.removeAttribute('spellcheck');n.removeAttribute('data-f');n.removeAttribute('data-c')});
+    var css=document.getElementById('kp-css').textContent;
+    var html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(S.f.num+' — '+S.f.client)+'</title>'+
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jura:wght@300;500;700&family=Nunito+Sans:wght@300;400;600;700&display=swap&subset=cyrillic">'+
+      '<style>'+css+'</style></head><body><div class="wrap">'+c.innerHTML+'</div></body></html>';
+    try{
+      var d=await claude.use('downloads');
+      if(!d){say('Скачивание недоступно в этом окне');return}
+      await d.save({filename:'KP-'+(S.f.client||'denvorko').replace(/[^\wа-яё\-]+/gi,'_')+'.html',data:html});
+      say('Файл готов. Откройте его в браузере; для PDF — Ctrl/Cmd+P.');
+    }catch(err){ if(!err||err.code!=='declined')say('Не удалось сохранить файл') }
+  });
+
+  render();
+})();
+</script>
+
+</body></html>
