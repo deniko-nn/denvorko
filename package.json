@@ -11,8 +11,8 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
     "@gsap/react": "^2.1.2",
-    "@react-spring/web": "^10.1.2",
     "framer-motion": "^14.9.1",
     "gsap": "^3.15.1",
     "react": "^19.3.1",

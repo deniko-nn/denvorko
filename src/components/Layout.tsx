@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from 'framer-motion'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { Footer } from './Footer'
-import { TopBar } from './TopBar'
+import { SiteCardNav } from './SiteCardNav'
 
 const scrollToLocation = (hash: string) => {
   const el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
@@ -51,7 +51,7 @@ export function Layout() {
     <LazyMotion features={domAnimation}>
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main">Перейти к содержимому</a>
-      <TopBar />
+      {pathname !== '/' && <header className="subnav"><SiteCardNav surface="solid" /></header>}
       <main id="main">
         <AnimatePresence mode="wait" initial={false}>
           <m.div

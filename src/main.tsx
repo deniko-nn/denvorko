@@ -9,6 +9,12 @@ import { cases } from './data/cases'
 import NotFound from './pages/NotFound'
 import Services from './pages/Services'
 import Work from './pages/Work'
+import '@fontsource/montserrat/latin-300.css'
+import '@fontsource/montserrat/latin-500.css'
+import '@fontsource/montserrat/latin-700.css'
+import '@fontsource/montserrat/cyrillic-300.css'
+import '@fontsource/montserrat/cyrillic-500.css'
+import '@fontsource/montserrat/cyrillic-700.css'
 import './styles/global.css'
 
 const routes: RouteRecord[] = [

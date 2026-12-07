@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { HeroSlider } from '../components/HeroSlider'
+import { Hero } from '../components/Hero'
 import { ProjectCarousel } from '../components/ProjectCarousel'
 import { Statement } from '../components/Statement'
 import { Seo } from '../components/Seo'
@@ -26,7 +26,7 @@ export default function Home() {
         jsonLd={graph(website, person, business, faqSchema(homeFaq))}
       />
 
-      <HeroSlider />
+      <Hero />
 
       <Statement>Хороший сайт — это не просто красивая картинка. Это рабочий инструмент: он быстро открывается, его находят в поиске, и он приводит клиентов, пока вы занимаетесь своим делом.</Statement>
 
