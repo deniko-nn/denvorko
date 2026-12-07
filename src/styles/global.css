@@ -1,21 +1,25 @@
 /* Дизайн собирается по блокам. Палитра: Soft Pearl 60% / Obsidian Black 30% / Crimson Red 10% (см. CLAUDE.md). */
 :root { --pearl: #f2f1ed; --obsidian: #161616; --crimson: #710014; color-scheme: light; }
-body { margin: 0; background: var(--pearl); color: var(--obsidian); font-family: system-ui, sans-serif; padding-top: 104px; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--pearl); color: var(--obsidian); font-family: system-ui, sans-serif; padding-top: 150px; }
 
-/* ---------- Шапка: навигация-таблетка ---------- */
-.topbar { position: fixed; z-index: 50; top: 16px; left: 0; right: 0; display: flex; justify-content: center; padding-inline: 12px; pointer-events: none; }
-.nav { min-width: 0; pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: 100%; padding: 8px; background: var(--obsidian); border-radius: 999px; box-shadow: 0 14px 30px -12px rgba(22, 22, 22, 0.55); }
-.nav__logo { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--crimson); color: var(--pearl); font: 700 1.6rem/1 system-ui, sans-serif; text-decoration: none; }
-.nav__list { min-width: 0; position: relative; display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
-.nav__list::-webkit-scrollbar { display: none; }
-.nav__list a { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; padding: 9px 16px 12px; border-radius: 22px; color: rgba(242, 241, 237, 0.62); font-size: 0.7rem; letter-spacing: 0.04em; text-decoration: none; white-space: nowrap; transition: color 0.25s; }
-.nav__list a svg { width: 22px; height: 22px; }
-.nav__list a:hover { color: var(--pearl); }
-.nav__list a[aria-current="page"] { color: var(--pearl); }
-/* точка под названием у активного пункта */
-.nav__list a[aria-current="page"]::after { content: ""; position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 0 1px var(--pearl); }
-/* плашка: рамка цвета Crimson и мягкая заливка, переезжает к выбранному пункту */
-.nav__pill { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: 0; opacity: 0; border-radius: 22px; border: 2px solid var(--crimson); background: rgba(113, 0, 20, 0.35); box-shadow: 0 0 18px rgba(113, 0, 20, 0.6); transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.4, 1), width 0.5s cubic-bezier(0.3, 1.25, 0.4, 1), opacity 0.3s; }
-@media (prefers-reduced-motion: reduce) { .nav__pill, .nav__list a { transition: none; } }
-.nav__list a:focus-visible { outline: 2px solid var(--pearl); outline-offset: -2px; }
-@media (max-width: 520px) { .nav__list a { padding-inline: 11px; } .nav__list a span { font-size: 0.64rem; } .nav__logo { width: 44px; height: 44px; font-size: 1.3rem; } }
+/* ---------- Шапка: навигация по референсу ---------- */
+.topbar { position: fixed; z-index: 50; top: 18px; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+.nav { --red: #c1122f; position: relative; flex: none; pointer-events: auto; border-radius: 52px; background: linear-gradient(180deg, #303030, #1b1b1b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 6px rgba(0, 0, 0, 0.5), 0 22px 34px -14px rgba(22, 22, 22, 0.6); transform: rotate(3deg); transform-origin: center; color: #fff; }
+.nav__bg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 52px; overflow: hidden; }
+/* выпуклая кнопка-логотип */
+.nav__logo { position: absolute; left: 22px; top: 18px; width: 69px; height: 69px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; color: var(--red); background: radial-gradient(circle at 35% 28%, #424242, #272727 70%); box-shadow: 0 5px 8px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -3px 6px rgba(0, 0, 0, 0.45); }
+.nav__logo span { font: 700 34px/1 system-ui, sans-serif; margin-top: -3px; }
+.nav__list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.nav__list li { position: absolute; top: 0; width: 88px; height: 100%; }
+.nav__list a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 6px; padding-top: 4px; color: #fff; font: 500 11px/1 system-ui, sans-serif; letter-spacing: 0.02em; text-decoration: none; }
+.nav__list svg { width: 26px; height: 26px; fill: none; stroke: currentColor; transition: transform 0.25s; }
+.nav__list a:hover svg { transform: translateY(-2px); }
+.nav__dot { display: none; width: 6px; height: 6px; margin-top: -2px; border-radius: 50%; background: var(--red); }
+.nav__list a.is-active svg { fill: var(--red); stroke: var(--red); }
+.nav__list a.is-active .nav__dot { display: block; }
+.nav__badge { position: absolute; top: 24px; left: 52px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.nav__list a:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 20px; }
+@media (max-width: 660px) { .nav { transform: rotate(3deg) scale(0.82); } .topbar { top: 6px; } }
+@media (max-width: 520px) { .nav { transform: rotate(3deg) scale(0.62); } .topbar { top: -6px; } }
+@media (max-width: 400px) { .nav { transform: rotate(3deg) scale(0.55); } }
