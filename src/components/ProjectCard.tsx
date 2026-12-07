@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
 import { coverOf, type CaseItem } from '../data/cases'
 
-/** Карточка проекта: тёмная панель цвета фона, острые углы, тонкая рамка. Вся карточка — ссылка на страницу проекта. */
+/** Карточка проекта: «папка»: обложка проекта сзади, спереди матовое стекло с текстом. Вся карточка — ссылка на страницу проекта. */
 
 export function ProjectCard({ item }: { item: CaseItem }) {
   return (
     <Link className="pcard" to={`/work/${item.id}`} aria-label={`Открыть проект: ${item.name}`}>
       <div className="pcard__panel">
+        <img className="pcard__cover" src={coverOf(item.id)} alt="" loading="lazy" draggable={false} />
         <div className="pcard__content">
           <span className="pcard__kind">{item.kind}</span>
-          <img className="pcard__cover" src={coverOf(item.id)} alt="" loading="lazy" draggable={false} />
           <h2 className="pcard__title">{item.name}</h2>
           <p className="pcard__short">{item.short}</p>
           <span className="pcard__more">

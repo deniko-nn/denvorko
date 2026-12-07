@@ -34,7 +34,7 @@ export function ProjectCarousel() {
         tilt={0}
         perspective={1800}
         focusOnClick={false}
-        fadeColor="#05070f"
+        fadeColor="#393f4b"
         onItemClick={(_item, index) => navigate(`/work/${cases[index].id}`)}
       />
       <ul className="visually-hidden">

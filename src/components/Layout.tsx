@@ -21,6 +21,16 @@ export function Layout() {
   const hashRef = useRef(hash)
   hashRef.current = hash
 
+  // эффект tilt-shift на заголовках: копия текста для размытых краёв (см. .ts-hover в global.css)
+  useEffect(() => {
+    const t = setTimeout(() => {
+      document.querySelectorAll<HTMLElement>('main h1, main h2').forEach((h) => {
+        if (!h.dataset.text && !h.querySelector('[class*="split"]')) h.dataset.text = h.textContent ?? ''
+      })
+    }, 400)
+    return () => clearTimeout(t)
+  }, [pathname])
+
   useEffect(() => {
     if (prevPath.current === pathname) scrollToLocation(hash) // якорь на той же странице
     prevPath.current = pathname
