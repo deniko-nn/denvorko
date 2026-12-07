@@ -18,6 +18,7 @@ export function Layout() {
   const outlet = useOutlet()
   const { pathname, hash } = useLocation()
   const prevPath = useRef(pathname)
+  const ioRef = useRef<IntersectionObserver | null>(null)
   const hashRef = useRef(hash)
   hashRef.current = hash
 
@@ -27,8 +28,14 @@ export function Layout() {
       document.querySelectorAll<HTMLElement>('main h1, main h2').forEach((h) => {
         if (!h.dataset.text && !h.querySelector('[class*="split"]')) h.dataset.text = h.textContent ?? ''
       })
+      // на телефоне нет наведения: эффект включается, пока заголовок в середине экрана
+      if (!window.matchMedia('(hover: hover)').matches) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-tilt', e.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' })
+        document.querySelectorAll('main h1[data-text], main h2[data-text]').forEach((h) => io.observe(h))
+        ioRef.current = io
+      }
     }, 400)
-    return () => clearTimeout(t)
+    return () => { clearTimeout(t); ioRef.current?.disconnect() }
   }, [pathname])
 
   useEffect(() => {
