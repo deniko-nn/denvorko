@@ -1,79 +1,10 @@
-/* Дизайн собирается по блокам. Палитра (светлая тема): Soft Pearl 60% / Obsidian Black 30% / Crimson Red 10% (см. CLAUDE.md). */
-:root { --pearl: #f2f1ed; --obsidian: #161616; --crimson: #710014; --glow: #c1122f; color-scheme: light; }
-html, body { overflow-x: clip; }
-body { margin: 0; background: var(--pearl); color: var(--obsidian); font-family: Montserrat, system-ui, sans-serif; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* ---------- Шапка внутренних страниц ---------- */
-.subnav { position: relative; z-index: 20; padding: 16px 16px 0; }
-
-/* ---------- Первый экран ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; min-height: min(720px, calc(100svh - 32px)); margin: 16px; border-radius: 28px; color: var(--pearl); background: radial-gradient(90% 120% at 15% 20%, #262626, var(--obsidian) 70%); box-shadow: 0 40px 60px -30px rgba(22, 22, 22, 0.55); }
-@media (min-width: 1240px) { .hero { max-width: 1208px; margin-inline: auto; } }
-.hero__top { position: relative; z-index: 5; padding: 14px 14px 0; }
-.hero__main { align-self: center; padding: 28px; max-width: 520px; }
-.hero__title { margin: 0 0 18px; font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1; }
-.hero__lead { margin: 0 0 30px; font-size: 0.95rem; line-height: 1.65; color: rgba(242, 241, 237, 0.78); }
-.hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
-.pill { display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 54px; padding: 0 22px 0 30px; border: 1px solid rgba(242, 241, 237, 0.25); border-radius: 999px; color: var(--pearl); font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: background 0.25s, transform 0.25s; }
-.pill--solid { background: var(--crimson); }
-.pill--solid:hover { background: #8a0019; }
-.pill .dots { width: 14px; height: 6px; background: radial-gradient(circle, currentColor 2.4px, transparent 3px) 0 0 / 7px 6px; }
-.hero__sep { width: 1px; align-self: stretch; min-height: 40px; background: rgba(242, 241, 237, 0.2); }
-.circle { display: inline-grid; place-items: center; flex: none; width: 46px; height: 46px; border: 1px solid rgba(242, 241, 237, 0.25); border-radius: 50%; background: rgba(242, 241, 237, 0.08); color: var(--pearl); text-decoration: none; transition: background 0.25s; }
-.circle svg { width: 20px; height: 20px; }
-.circle--sm { width: 36px; height: 36px; }
-.circle:hover, a:hover > .circle { background: rgba(242, 241, 237, 0.2); }
-.hero__tg, .hero__work { display: inline-flex; align-items: center; gap: 12px; color: rgba(242, 241, 237, 0.85); font-size: 0.75rem; line-height: 1.35; text-decoration: none; }
-.hero__work { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
-.hero__work .circle { width: 54px; height: 54px; }
-
-.hero__strip { display: flex; align-items: center; gap: 22px; padding: 18px 28px; background: rgba(22, 22, 22, 0.55); backdrop-filter: blur(8px); border-top: 1px solid rgba(242, 241, 237, 0.08); }
-.hero__fact { display: flex; gap: 10px; flex: 1 1 0; min-width: 0; margin: 0; font-size: 0.68rem; line-height: 1.5; color: rgba(242, 241, 237, 0.75); }
-.hero__fact b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid rgba(242, 241, 237, 0.3); border-radius: 50%; font-size: 0.65rem; font-weight: 500; color: var(--pearl); }
-.hero__social { display: flex; gap: 14px; }
-.hero__social a { color: var(--pearl); opacity: 0.85; }
-.hero__social a:hover { opacity: 1; }
-.hero__social svg { width: 20px; height: 20px; display: block; }
-
-/* графика справа: кольца, свечение и светящаяся полоса, как «визор» на референсе */
-.hero__art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero__art i { position: absolute; display: block; }
-.ring { border: 1px solid rgba(242, 241, 237, 0.07); border-radius: 50%; }
-.r1 { left: 18%; top: 8%; width: 70%; aspect-ratio: 1; }
-.r2 { left: 27%; top: 20%; width: 52%; aspect-ratio: 1; }
-.glow { right: -8%; top: 8%; width: 58%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 45%, rgba(193, 18, 47, 0.8), rgba(113, 0, 20, 0.45) 40%, transparent 68%); filter: blur(10px); }
-.band { right: -4%; top: 38%; width: 50%; height: 15%; border-radius: 999px; border: 5px solid var(--glow); transform: rotate(-6deg); box-shadow: 0 0 40px rgba(193, 18, 47, 0.75), inset 0 0 28px rgba(193, 18, 47, 0.6); }
-
-@media (max-width: 860px) {
-  .hero { min-height: 0; margin: 10px; border-radius: 22px; }
-  .hero__top { padding: 14px 14px 0; }
-  .hero__main { padding: 56px 20px 40px; max-width: none; }
-  .hero__strip { flex-wrap: wrap; gap: 16px; padding: 16px 20px; }
-  .hero__fact { flex: 1 1 100%; }
-  .hero__social { margin-left: auto; }
-  .glow { top: 30%; right: -30%; width: 90%; }
-  .band { top: 55%; right: -20%; width: 80%; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-
-/* ---------- Временная база для блоков, которые ещё не оформлены ---------- */
-.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--obsidian); color: var(--pearl); }
-.skip:focus { top: 12px; }
-a { color: var(--crimson); }
-h1, h2, h3 { line-height: 1.15; font-weight: 600; }
-.container { max-width: 1100px; margin: 0 auto; padding-inline: 24px; }
-.section { padding-block: 64px; }
-.section--alt { background: rgba(22, 22, 22, 0.04); }
-.section__head { max-width: 62ch; margin-bottom: 32px; }
-.section__head h2, .statement + * h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 12px; }
-.lead { font-size: 1.05rem; line-height: 1.6; opacity: 0.8; }
-.statement p { max-width: 30ch; margin: 0; font-size: clamp(1.5rem, 3.6vw, 2.6rem); font-weight: 300; line-height: 1.3; }
-.rows { display: grid; gap: 1px; background: rgba(22, 22, 22, 0.12); border: 1px solid rgba(22, 22, 22, 0.12); }
-.row { display: grid; gap: 4px; padding: 18px 20px; background: var(--pearl); color: inherit; text-decoration: none; }
-.row h3 { margin: 0; font-size: 1.1rem; }
-.row p { margin: 0; opacity: 0.7; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--obsidian); border-radius: 999px; color: var(--obsidian); font-weight: 500; text-decoration: none; }
-.btn-primary { background: var(--crimson); border-color: var(--crimson); color: var(--pearl); }
-.section__foot { margin-top: 28px; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Единственный блок дизайна: навигация. Палитра: Soft Pearl / Obsidian Black / Crimson Red (см. CLAUDE.md).
+   Вёрстка на всю ширину экрана: без внешних полей, высота по экрану, размеры плавно подстраиваются под ширину. */
+:root { --pearl: #f2f1ed; --obsidian: #161616; --crimson: #710014; color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: clip; background: var(--pearl); color: var(--obsidian); font-family: Montserrat, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; }
+.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; width: 100%; padding: max(env(safe-area-inset-top), 10px) max(env(safe-area-inset-right), 8px) 10px max(env(safe-area-inset-left), 8px); }
+main { min-height: calc(100dvh - 80px); }
+/* размеры пунктов навигации растут вместе с шириной экрана: на 320 px помещаются все пять */
+.gooey-nav { --gn-pad: clamp(3px, 1vw, 7px); --gn-gap: 0px; --gn-font: clamp(10px, 3vw, 16px); --gn-x: clamp(5px, 1.9vw, 22px); --gn-y: clamp(8px, 2vw, 12px); }

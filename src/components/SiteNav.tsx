@@ -1,13 +1,13 @@
-import { NavLink } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { nav } from '../data/site'
+import GooeyNav from './GooeyNav'
 
-const items = [{ to: '/', label: 'Главная' }, ...nav]
+const items = [{ href: '/', label: 'Главная' }, ...nav.map((n) => ({ href: n.to, label: n.label }))]
 
-/** Пилюля-навигация: активный пункт — светлая плашка. Используется в hero главной и в шапке остальных страниц. */
+/** Навигация-пилюля с «жидкой» плашкой; активный пункт берётся из адреса страницы. */
 export function SiteNav() {
-  return (
-    <nav className="pillnav" aria-label="Основное меню">
-      {items.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'}>{n.label}</NavLink>)}
-    </nav>
-  )
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const active = items.findIndex((n) => (n.href === '/' ? pathname === '/' : pathname.startsWith(n.href)))
+  return <GooeyNav items={items} activeIndex={Math.max(0, active)} theme="light" onChange={(_: number, item: { href: string }) => navigate(item.href)} />
 }
