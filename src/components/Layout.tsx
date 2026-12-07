@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from 'framer-motion'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { Footer } from './Footer'
-import { GridLines } from './GridLines'
 import { TopBar } from './TopBar'
 
 const scrollToLocation = (hash: string) => {
@@ -51,7 +50,6 @@ export function Layout() {
   return (
     <LazyMotion features={domAnimation}>
     <MotionConfig reducedMotion="user">
-      <GridLines />
       <a className="skip" href="#main">Перейти к содержимому</a>
       <TopBar />
       <main id="main">
