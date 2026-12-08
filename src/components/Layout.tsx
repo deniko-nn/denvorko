@@ -8,7 +8,7 @@ import gridImage from '../assets/bg-grid.jpg'
 import { Preloader } from './Preloader'
 
 /** Фон всего сайта (фикс, 5%). Чтобы вернуть прежний мозаичный фон, поставьте 'mosaic'. */
-const BACKGROUND: 'image' | 'grid' | 'mosaic' = 'image' // image — готовый снимок GridScan (мгновенно), grid — живой GridScan
+const BACKGROUND: 'image' | 'grid' | 'mosaic' = 'mosaic' // image — готовый снимок GridScan (мгновенно), grid — живой GridScan
 
 /** Каркас всех страниц: шапка с навигацией и пустое поле под будущие блоки. */
 export function Layout() {
