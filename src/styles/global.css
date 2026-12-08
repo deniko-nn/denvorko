@@ -45,3 +45,8 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 html[data-pre] .pre { display: flex; }
 .pre--out { opacity: 0; pointer-events: none; }
 html[data-pre] { overflow: hidden; }
+
+/* инверсия навигации: белое через difference даёт тёмное на светлом и светлое на тёмном */
+.top { mix-blend-mode: difference; }
+.top .gooey-nav { --gn-muted: #fff !important; --gn-ink: #fff !important; --gn-frame: transparent !important; --gn-frame-edge: rgba(255,255,255,.35) !important; --gn-frame-highlight: transparent !important; --gn-frame-shadow: none !important; }
+.top .gooey-nav--framed { -webkit-backdrop-filter: none; backdrop-filter: none; }
