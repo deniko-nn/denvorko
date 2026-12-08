@@ -45,7 +45,7 @@ export function Home() {
         <Line tag="p" className="copy__text" text={LINES[1]} count={typed[1]} />
         <div className={`copy__btn${done ? ' copy__btn--on' : ''}`} inert={!done}>
           <StarBorder className="cursor-target" color="#710014" trailColor="#710014" duration={6} direction="clockwise" stars={1} trailLength={0.3} thickness={1} radius={12} glow={0.7} hover="lap" sparkle clickPulse theme="light" backgroundColor="#f2f1ed" textColor="#161616">
-            в путешествие
+            полетели
           </StarBorder>
         </div>
       </div>
