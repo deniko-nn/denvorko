@@ -9,7 +9,7 @@ export function Layout() {
     <>
       <TargetCursor spinDuration={2} hideDefaultCursor parallaxOn />
       <div className="holo" aria-hidden="true">
-        <HoloMosaic color="#120f17" metalColor="#710014" spectrum="pearl" tileSize={1.7} gap={0.05} scatter={0.12} tilt={0.12} saturation={0.85} intensity={1} ripple={0.35} glitter={0.25} sheen={0.5} grain={0.08} speed={0.35} filter="dither" intro={false} mouseInteraction flipOnClick={false} roundness={0.35} bevel={0.6} swirl={0.65} bands={0.8} />
+        <HoloMosaic color="#120f17" metalColor="#710014" spectrum="pearl" tileSize={1.7} gap={0.05} scatter={0.12} tilt={0.12} saturation={0.85} intensity={1} ripple={0.35} glitter={0.25} sheen={0.5} grain={0.08} speed={0.35} filter="dither" intro mouseInteraction flipOnClick={false} roundness={0.35} bevel={0.6} swirl={0.65} bands={0.8} />
       </div>
       <header className="top"><SiteNav /></header>
       <main><Outlet /></main>
