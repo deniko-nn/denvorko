@@ -2,7 +2,8 @@
    Вёрстка на всю ширину экрана: без внешних полей, высота по экрану, размеры плавно подстраиваются под ширину. */
 :root { --pearl: #f2f1ed; --obsidian: #161616; --crimson: #710014; color-scheme: light; }
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; overflow-x: clip; background: var(--pearl); color: var(--obsidian); font-family: Montserrat, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+html { background: var(--pearl); }
+html, body { margin: 0; min-height: 100%; overflow-x: clip; color: var(--obsidian); font-family: Montserrat, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; }
 .top { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: flex-start; padding: max(env(safe-area-inset-top), 40px) 0 0 max(env(safe-area-inset-left), 40px); }
 /* на телефоне отступ 40 px съел бы пол-экрана: там по центру и тесно */
@@ -34,7 +35,7 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 @media (min-width: 900px) { .copy { top: 50%; bottom: auto; transform: translateY(-50%); } }
 
 /* следующий блок: пока пустой, нужен как цель прокрутки от кнопки хиро */
-.next { min-height: 100svh; background: var(--pearl); scroll-margin-top: 0; }
+.next { min-height: 100svh; scroll-margin-top: 0; }
 
-/* мозаика на весь экран, 5% непрозрачности. Лежит поверх блоков (у них свой сплошной фон), но под навигацией и курсором, клики пропускает */
-.holo { position: fixed; inset: 0; z-index: 5; opacity: 0.05; pointer-events: none; }
+/* мозаика на весь экран, 5% непрозрачности, позади всего (z-index -9999); клики пропускает. Фон html рисуется под ней, у body и пустого блока фона нет, иначе они её закрыли бы */
+.holo { position: fixed; inset: 0; z-index: -9999; opacity: 0.05; pointer-events: none; }
