@@ -37,7 +37,7 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 /* следующий блок: пока пустой, нужен как цель прокрутки от кнопки хиро */
 
 /* мозаика на весь экран, 5% непрозрачности, позади всего (z-index -9999); клики пропускает. Фон html рисуется под ней, у body и пустого блока фона нет, иначе они её закрыли бы */
-.holo { position: fixed; inset: 0; z-index: -9999; opacity: 0.05; pointer-events: none; }
+.holo { position: fixed; inset: 0; z-index: -9999; opacity: 0.22; pointer-events: none; }
 
 
 
@@ -84,6 +84,4 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 @media (hover: hover) { .pkg__btn:hover { background: var(--crimson); color: var(--pearl); } }
 .pkg__btn:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
 @media (min-width: 900px) { .sp__pkgs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pkg + .pkg { border-top: 0; border-left: 1px solid var(--obsidian); } }
-.holo[data-bg='image'] { background-color: #fff; background-position: center; background-size: cover; mix-blend-mode: multiply; } /* белое × жемчужный = жемчужный */
-.holo[data-bg='orbit'] { opacity: 0.22; }
 .orbit { display: block; width: 100%; height: 100%; }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Services } from './Services'
+import { Seo } from './Seo'
 import StarBorder from './StarBorder'
 
 // на компьютере строки разбиты вручную (\n), на телефоне переносятся сами; всё со строчной буквы, кроме имён
@@ -106,6 +107,7 @@ export function Home() {
   useNavBox()
   return (
     <>
+    <Seo title="denvorko — разработка сайтов и продвижение" description="дэн: делаю сайты под ключ и занимаюсь seo. лендинги, сайты компаний, интернет-магазины, веб-приложения." path="/" />
     <LazyPlanet height="100svh" params={desktop ? { ink: '#161616', background: '#f2f1ed', center: [0.74, 0.5], size: 0.8 } : { ink: '#161616', background: '#f2f1ed' }}>
       <div className="copy">
         <Line tag="h1" className="copy__title" text={LINES[0]} count={typed[0]} />

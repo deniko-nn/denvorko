@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite-react-ssg build && node scripts/postbuild.mjs",
+    "build": "tsc --noEmit && vite-react-ssg build && node scripts/postbuild.mjs && node scripts/check-links.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "postinstall": "patch-package"

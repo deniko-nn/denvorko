@@ -12,6 +12,9 @@ export function Preloader() {
   useEffect(() => {
     const root = document.documentElement
     if (!root.hasAttribute('data-pre')) { setPhase('gone'); return }
+    // пока заставка закрывает сайт, до него нельзя дотянуться табом и скринридером
+    const behind = document.querySelectorAll('header.top, main')
+    behind.forEach((e) => e.setAttribute('inert', ''))
     const t0 = performance.now()
     const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise<void>((r) => addEventListener('load', () => r(), { once: true }))
     const timers: number[] = []
@@ -25,6 +28,7 @@ export function Preloader() {
           setPhase('out')
           timers.push(window.setTimeout(() => {
             root.removeAttribute('data-pre')
+            behind.forEach((e) => e.removeAttribute('inert'))
             try { localStorage.setItem(KEY, '1') } catch { /* приватный режим: покажем снова, не страшно */ }
             setPhase('gone')
           }, 450))
@@ -33,7 +37,7 @@ export function Preloader() {
     }
     Promise.all([loaded, document.fonts?.ready]).then(finish)
     timers.push(window.setTimeout(finish, 8000)) // не держим заставку дольше 8 с
-    return () => timers.forEach(clearTimeout)
+    return () => { timers.forEach(clearTimeout); behind.forEach((e) => e.removeAttribute('inert')) }
   }, [])
 
   if (phase === 'gone') return null

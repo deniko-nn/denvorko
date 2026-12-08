@@ -609,7 +609,7 @@ const GooeyNav = ({
       if (!interactive) return <li key={index} className="gooey-nav__item"><span className="gooey-nav__link"><span className="gooey-nav__label">{item.label}</span></span></li>
       return (
         <li key={index} className="gooey-nav__item" data-gooey-index={index} data-active={index === current ? '' : undefined}>
-          <a href={item.href} className="gooey-nav__link cursor-target" aria-current={index === current ? 'page' : undefined}
+          <a href={item.href.startsWith('/') ? import.meta.env.BASE_URL + item.href.slice(1) : item.href} className="gooey-nav__link cursor-target" aria-current={index === current ? 'page' : undefined}
             onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return; event.preventDefault(); select(index) }}>
             <span className="gooey-nav__label">{item.label}</span>
           </a>

@@ -5,7 +5,9 @@ const { url } = JSON.parse(readFileSync(new URL('../site.config.json', import.me
 const site = url.replace(/\/$/, '')
 const today = new Date().toISOString().slice(0, 10)
 
-const pages = [['/', '1.0'], ...['landing', 'corporate', 'shop', 'apps', 'rescue'].map((x) => [`/services/${x}`, '0.7'])]
+// услуги берём из собранных папок dist/services/*, чтобы новая услуга попадала в sitemap сама
+const slugs = existsSync('dist/services') ? readdirSync('dist/services', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []
+const pages = [['/', '1.0'], ...slugs.map((x) => [`/services/${x}/`, '0.7'])]
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pages.map(([p, pr]) => `  <url><loc>${site}${p}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n') + '\n</urlset>\n'
 

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { services } from '../data/services'
 import PixelCard from './PixelCard'
+import { Seo } from './Seo'
+import site from '../../site.config.json'
 
 /** Страница одной услуги: описание и три накопительных пакета. */
 export function ServicePage({ slug }: { slug: string }) {
@@ -9,6 +11,7 @@ export function ServicePage({ slug }: { slug: string }) {
   const prev = ['', 'базового', 'продвинутого']
   return (
     <article className="sp">
+      <Seo title={`${s.name} — denvorko`} description={s.text} path={`/services/${s.slug}/`} />
       <Link className="sp__back cursor-target" to="/#services">все услуги</Link>
       <h1 className="sp__title">{s.name}</h1>
       <p className="sp__lead">{s.forWhom}</p>
@@ -21,13 +24,13 @@ export function ServicePage({ slug }: { slug: string }) {
                 {[0, 1, 2].map((n) => <i key={n} data-on={n <= i ? '' : undefined} />)}
               </span>
               <h2 className="pkg__name">{p.name}</h2>
-              <p className="pkg__price">{p.price}</p>
+              <p className="pkg__price">{p.price ?? 'цена по запросу'}</p>
               <p className="pkg__result">{p.result}</p>
               <ul className="pkg__list">
                 {i > 0 && <li className="pkg__prev">всё из {prev[i]} пакета и ещё:</li>}
                 {p.items.map((t) => <li key={t}>{t}</li>)}
               </ul>
-              <Link className="pkg__btn cursor-target" to="/contact">работаем</Link>
+              <a className="pkg__btn cursor-target" href={site.telegram} target="_blank" rel="noopener noreferrer">работаем</a>
             </div>
           </PixelCard>
         ))}

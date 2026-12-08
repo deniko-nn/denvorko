@@ -1,7 +1,8 @@
+import site from '../../site.config.json'
+
 /** Пункты навигации. Адреса страниц: главная и четыре раздела. */
 export const nav = [
   { to: '/#services', label: 'услуги' },
-  { to: '/work', label: 'проекты' },
-  { to: '/about', label: 'обо мне' },
-  { to: '/contact', label: 'контакты' },
+  // 'проекты' (/work) и 'обо мне' (/about) вернуть, когда появятся страницы
+  { to: site.telegram, label: 'контакты' }, // пока контакты — это телеграм
 ]

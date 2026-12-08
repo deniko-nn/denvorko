@@ -26,8 +26,9 @@ export function SiteNav() {
   // на главной «главная» и «услуги» просто прокручивают страницу, с других страниц — переход
   const go = (href: string) => {
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-    if (pathname === '/' && href === '/') { window.scrollTo({ top: 0, behavior }); navigate('/') }
+    if (pathname === '/' && href === '/') { window.scrollTo({ top: 0, behavior }); navigate('/', { replace: true }) }
     else if (pathname === '/' && href === '/#services') document.getElementById('services')?.scrollIntoView({ behavior })
+    else if (href.startsWith('http')) window.open(href, '_blank', 'noopener')
     else navigate(href)
   }
 
