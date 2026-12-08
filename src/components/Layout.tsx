@@ -1,12 +1,16 @@
 import { Outlet } from 'react-router-dom'
 import { SiteNav } from './SiteNav'
 import TargetCursor from './TargetCursor'
+import HoloMosaic from './HoloMosaic'
 
 /** Каркас всех страниц: шапка с навигацией и пустое поле под будущие блоки. */
 export function Layout() {
   return (
     <>
       <TargetCursor spinDuration={2} hideDefaultCursor parallaxOn />
+      <div className="holo" aria-hidden="true">
+        <HoloMosaic color="#120f17" metalColor="#9c93b8" spectrum="pearl" tileSize={1.7} gap={0.05} scatter={0.12} tilt={0.12} saturation={0.85} intensity={1} ripple={0.35} glitter={0.25} sheen={0.5} grain={0.08} speed={0.35} intro mouseInteraction flipOnClick roundness={0.35} bevel={0.6} swirl={0.65} bands={0.8} />
+      </div>
       <header className="top"><SiteNav /></header>
       <main><Outlet /></main>
     </>

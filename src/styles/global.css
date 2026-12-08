@@ -35,3 +35,6 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 
 /* следующий блок: пока пустой, нужен как цель прокрутки от кнопки хиро */
 .next { min-height: 100svh; background: var(--pearl); scroll-margin-top: 0; }
+
+/* мозаика на весь экран, 5% непрозрачности. Лежит поверх блоков (у них свой сплошной фон), но под навигацией и курсором, клики пропускает */
+.holo { position: fixed; inset: 0; z-index: 5; opacity: 0.05; pointer-events: none; }
