@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { nav } from '../data/site'
 import GooeyNav from './GooeyNav'
 
-const items = [{ href: '/', label: 'Главная' }, ...nav.map((n) => ({ href: n.to, label: n.label }))]
+const items = [{ href: '/', label: 'главная' }, ...nav.map((n) => ({ href: n.to, label: n.label }))]
 
 /** Навигация-пилюля с «жидкой» плашкой; активный пункт берётся из адреса страницы. */
 export function SiteNav() {

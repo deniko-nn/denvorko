@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import AsteroidBeltPlanet from './AsteroidBeltPlanet'
 import StarBorder from './StarBorder'
 
-const LINES = ['Привет, меня зовут Дэн', 'занимаюсь разработкой сайтов и их продвижением']
+// на компьютере строки разбиты вручную (\n), на телефоне переносятся сами; всё со строчной буквы, кроме имён
+const MOBILE = ['привет, меня зовут Дэн', 'занимаюсь разработкой сайтов и их продвижением']
+const DESKTOP = ['привет,\nменя зовут Дэн', 'занимаюсь разработкой сайтов\nи их продвижением']
 const SPEED = [70, 38] // мс на символ: заголовок печатается медленнее
 
 /** Печатает строки по очереди: следующая начинается, когда закончилась предыдущая.
@@ -61,20 +63,29 @@ const goNext = () => document.getElementById('next')?.scrollIntoView({ behavior:
     Скринридер читает полный текст сразу. */
 const Line = ({ text, count, tag: Tag, className }: { text: string; count: number; tag: 'h1' | 'p'; className: string }) => (
   <Tag className={className}>
-    <span className="sr">{text}</span>
+    <span className="sr">{text.replace('\n', ' ')}</span>
     <span aria-hidden="true">{text.slice(0, count)}{count > 0 && count < text.length && <i className="typed__caret" />}<span className="typed__rest">{text.slice(count)}</span></span>
   </Tag>
 )
 
 /** Хиро: планета с поясом астероидов на светлом фоне, слева печатающийся текст, после него кнопка (до неё скролл закрыт). Ниже пустой блок-цель. */
 export function Home() {
+  const [desktop, setDesktop] = useState(false)
+  useEffect(() => {
+    const m = matchMedia('(min-width: 900px)')
+    const update = () => setDesktop(m.matches)
+    update()
+    m.addEventListener('change', update)
+    return () => m.removeEventListener('change', update)
+  }, [])
+  const LINES = desktop ? DESKTOP : MOBILE
   const typed = useTyped(LINES)
   const done = typed[1] >= LINES[1].length // кнопка только после того, как текст целиком открылся
   useScrollLock(!done)
   useNavBox()
   return (
     <>
-    <AsteroidBeltPlanet height="100svh" params={{ ink: '#161616', background: '#f2f1ed' }}>
+    <AsteroidBeltPlanet height="100svh" params={desktop ? { ink: '#161616', background: '#f2f1ed', center: [0.74, 0.5], size: 0.8 } : { ink: '#161616', background: '#f2f1ed' }}>
       <div className="copy">
         <Line tag="h1" className="copy__title" text={LINES[0]} count={typed[0]} />
         <Line tag="p" className="copy__text" text={LINES[1]} count={typed[1]} />
@@ -85,7 +96,7 @@ export function Home() {
         </div>
       </div>
     </AsteroidBeltPlanet>
-    <section id="next" className="next" aria-label="Следующий блок" />
+    <section id="next" className="next" aria-label="следующий блок" />
     </>
   )
 }

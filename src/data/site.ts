@@ -1,7 +1,7 @@
 /** Пункты навигации. Адреса страниц: главная и четыре раздела. */
 export const nav = [
-  { to: '/services', label: 'Услуги' },
-  { to: '/work', label: 'Проекты' },
-  { to: '/about', label: 'Обо мне' },
-  { to: '/contact', label: 'Контакты' },
+  { to: '/services', label: 'услуги' },
+  { to: '/work', label: 'проекты' },
+  { to: '/about', label: 'обо мне' },
+  { to: '/contact', label: 'контакты' },
 ]
