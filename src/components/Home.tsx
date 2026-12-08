@@ -1,9 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Services } from './Services'
-import AsteroidBeltPlanet from './AsteroidBeltPlanet'
 import StarBorder from './StarBorder'
 
 // на компьютере строки разбиты вручную (\n), на телефоне переносятся сами; всё со строчной буквы, кроме имён
+type PlanetComponent = typeof import('./AsteroidBeltPlanet').default
+
+/** Планета (three.js) грузится отдельным куском уже после появления текста, чтобы страница открывалась сразу. */
+function LazyPlanet({ children, ...props }: { children: React.ReactNode; params: object; height: string }) {
+  const [Planet, setPlanet] = useState<PlanetComponent | null>(null)
+  useEffect(() => { import('./AsteroidBeltPlanet').then((m) => setPlanet(() => m.default)) }, [])
+  if (Planet) return <Planet {...props}>{children}</Planet>
+  return <section className="abp" style={{ height: props.height }}><div className="abp__over">{children}</div></section>
+}
+
 const MOBILE = ['привет, меня зовут Дэн', 'занимаюсь разработкой сайтов и их продвижением']
 const DESKTOP = ['привет,\nменя зовут Дэн', 'занимаюсь разработкой сайтов\nи их продвижением']
 const SPEED = [70, 38] // мс на символ: заголовок печатается медленнее
@@ -74,7 +83,7 @@ export function Home() {
   useNavBox()
   return (
     <>
-    <AsteroidBeltPlanet height="100svh" params={desktop ? { ink: '#161616', background: '#f2f1ed', center: [0.74, 0.5], size: 0.8 } : { ink: '#161616', background: '#f2f1ed' }}>
+    <LazyPlanet height="100svh" params={desktop ? { ink: '#161616', background: '#f2f1ed', center: [0.74, 0.5], size: 0.8 } : { ink: '#161616', background: '#f2f1ed' }}>
       <div className="copy">
         <Line tag="h1" className="copy__title" text={LINES[0]} count={typed[0]} />
         <Line tag="p" className="copy__text" text={LINES[1]} count={typed[1]} />
@@ -84,7 +93,7 @@ export function Home() {
           </StarBorder>
         </div>
       </div>
-    </AsteroidBeltPlanet>
+    </LazyPlanet>
     <Services />
     </>
   )

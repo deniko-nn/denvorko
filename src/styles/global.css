@@ -88,3 +88,4 @@ html[data-pre] { overflow: hidden; }
 @media (hover: hover) { .pkg__btn:hover { background: var(--crimson); color: var(--pearl); } }
 .pkg__btn:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
 @media (min-width: 900px) { .sp__pkgs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pkg + .pkg { border-top: 0; border-left: 1px solid var(--obsidian); } }
+.holo[data-bg='image'] { background-color: #fff; background-position: center; background-size: cover; mix-blend-mode: multiply; } /* белое × жемчужный = жемчужный */
