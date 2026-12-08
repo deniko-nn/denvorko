@@ -10,3 +10,6 @@ body { min-height: 100dvh; }
 main { min-height: 100dvh; }
 /* размеры пунктов навигации растут вместе с шириной экрана: на 320 px помещаются все пять */
 .gooey-nav { --gn-pad: clamp(3px, 1vw, 7px); --gn-gap: 0px; --gn-font: clamp(10px, 3vw, 16px); --gn-x: clamp(5px, 1.9vw, 22px); --gn-y: clamp(8px, 2vw, 12px); }
+
+/* фото с эффектом на весь экран под навигацией */
+.veil { position: fixed; inset: 0; z-index: 0; }
