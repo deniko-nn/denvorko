@@ -69,7 +69,8 @@ html[data-pre] { overflow: hidden; }
 .sp__lead { margin: 0; max-width: 60ch; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.55; opacity: .8; }
 .sp__term { margin: 0; font-size: 13px; letter-spacing: .04em; opacity: .55; }
 .sp__pkgs { display: grid; gap: 16px; margin-top: clamp(16px, 3vw, 40px); }
-.pkg { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--obsidian); background: rgba(242,241,237,.72); }
+.pkg.pixel-card { display: block; width: auto; height: auto; place-items: unset; --pixel-card-surface: rgba(242,241,237,.72); --pixel-card-shadow: none; --pixel-card-edge: var(--obsidian); --pixel-card-edge-active: var(--obsidian); box-shadow: none; }
+.pkg__in { display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box; padding: clamp(20px, 2.4vw, 32px); }
 .pkg__name { margin: 0; font-size: clamp(18px, 2vw, 24px); font-weight: 500; }
 .pkg__price { margin: 0; font-family: Unbounded, Montserrat, system-ui, sans-serif; font-size: clamp(22px, 2.6vw, 32px); }
 .pkg__list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }

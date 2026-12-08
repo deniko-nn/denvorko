@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { services } from '../data/services'
+import PixelCard from './PixelCard'
 
 /** Страница одной услуги: описание и три накопительных пакета. */
 export function ServicePage({ slug }: { slug: string }) {
@@ -14,7 +15,8 @@ export function ServicePage({ slug }: { slug: string }) {
       <p className="sp__term">срок: {s.term}</p>
       <div className="sp__pkgs">
         {s.packages.map((p, i) => (
-          <section key={p.name} className="pkg" aria-labelledby={`pkg-${i}`}>
+          <PixelCard key={p.name} className="pkg" colors={["#161616", "#710014", "#8a8a86"]} glowColor="#710014" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={0} clickPulse intro theme="light">
+            <div className="pkg__in">
             <h2 id={`pkg-${i}`} className="pkg__name">{p.name}</h2>
             <p className="pkg__price">{p.price}</p>
             <ul className="pkg__list">
@@ -22,7 +24,8 @@ export function ServicePage({ slug }: { slug: string }) {
               {p.items.map((t) => <li key={t}>{t}</li>)}
             </ul>
             <Link className="pkg__btn cursor-target" to="/contact">работаем</Link>
-          </section>
+          </div>
+          </PixelCard>
         ))}
       </div>
     </article>
