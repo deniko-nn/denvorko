@@ -183,7 +183,7 @@ const GooeyNav = ({
   const settingsRef = useRef(settings)
   settingsRef.current = settings
 
-  const select = (index) => { if (index !== current) onChange?.(index, items[index]) }
+  const select = (index) => { onChange?.(index, items[index]) } // и по текущему пункту тоже: «главная» должна вернуть наверх
 
   useIsomorphicLayoutEffect(() => {
     const stage = stageRef.current

@@ -35,6 +35,7 @@ export interface GridScanProps extends Omit<HTMLAttributes<HTMLDivElement>, 'sty
   modelsPath?: string;
   enableGyro?: boolean;
   intro?: boolean;
+  drift?: boolean;
   lightMode?: boolean;
   dpr?: number;
   style?: CSSProperties;
@@ -63,6 +64,7 @@ type Settings = {
   clickEffect: GridScanClickEffect;
   enableGyro: boolean;
   intro: boolean;
+  drift: boolean;
   lightMode: boolean;
   dpr?: number;
 };
@@ -535,6 +537,7 @@ export const GridScan = ({
   modelsPath = MODELS_URL,
   enableGyro = false,
   intro = true,
+  drift = true,
   lightMode = false,
   dpr,
   className = '',
@@ -570,6 +573,7 @@ export const GridScan = ({
     clickEffect,
     enableGyro,
     intro,
+    drift,
     lightMode,
     dpr
   };
@@ -721,7 +725,7 @@ export const GridScan = ({
 
     const aimEye = (s: Settings) => {
       const aspect = view.width / view.height;
-      const drift = reduce ? 0 : 1;
+      const drift = reduce || !s.drift ? 0 : 1;
       const nx = look.held ? look.x : (Math.sin(time * 0.21) * 0.2 + Math.sin(time * 0.083 + 1.3) * 0.12) * drift;
       const ny = look.held ? look.y : Math.sin(time * 0.17 + 2.1) * 0.16 * drift;
       eye.tx = nx * s.parallax * 0.22 * aspect;
@@ -884,7 +888,7 @@ export const GridScan = ({
         pings.length > 0 ||
         settling ||
         hover.strength > 0.002 ||
-        (!reduce && s.parallax > 0 && !look.held) ||
+        (!reduce && s.drift && s.parallax > 0 && !look.held) ||
         (s.points && !reduce && scan.alpha > 0);
       if (busy) raf = requestAnimationFrame(frame);
       else last = 0;

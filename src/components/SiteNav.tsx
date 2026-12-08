@@ -23,6 +23,14 @@ export function SiteNav() {
     return () => removeEventListener('scroll', onScroll)
   }, [pathname])
 
+  // на главной «главная» и «услуги» просто прокручивают страницу, с других страниц — переход
+  const go = (href: string) => {
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    if (pathname === '/' && href === '/') { window.scrollTo({ top: 0, behavior }); navigate('/') }
+    else if (pathname === '/' && href === '/#services') document.getElementById('services')?.scrollIntoView({ behavior })
+    else navigate(href)
+  }
+
   const active = pathname.startsWith('/services') || atServices ? 1 : 0
-  return <GooeyNav items={items} activeIndex={active} theme="light" onChange={(_: number, item: { href: string }) => navigate(item.href)} />
+  return <GooeyNav items={items} activeIndex={active} theme="light" onChange={(_: number, item: { href: string }) => go(item.href)} />
 }
