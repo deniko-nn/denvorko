@@ -1,4 +1,5 @@
-import { Outlet } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
 import { SiteNav } from './SiteNav'
 import TargetCursor from './TargetCursor'
 import HoloMosaic from './HoloMosaic'
@@ -6,6 +7,8 @@ import { Preloader } from './Preloader'
 
 /** Каркас всех страниц: шапка с навигацией и пустое поле под будущие блоки. */
 export function Layout() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname]) // новая страница открывается сверху
   return (
     <>
       <Preloader />

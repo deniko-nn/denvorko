@@ -2,6 +2,9 @@ import { ViteReactSSG } from 'vite-react-ssg'
 import type { RouteRecord } from 'vite-react-ssg'
 import { Layout } from './components/Layout'
 import { Home } from './components/Home'
+import { ServicesPage } from './components/ServicesPage'
+import { ServicePage } from './components/ServicePage'
+import { services } from './data/services'
 import '@fontsource/montserrat/latin-500.css'
 import '@fontsource/montserrat/cyrillic-500.css'
 import '@fontsource/unbounded/latin-500.css'
@@ -15,6 +18,8 @@ const routes: RouteRecord[] = [
     Component: Layout,
     children: [
       { index: true, Component: Home },
+      { path: 'services', Component: ServicesPage },
+      ...services.map((s) => ({ path: `services/${s.slug}`, element: <ServicePage slug={s.slug} /> })),
       { path: '*', Component: Home },
     ],
   },

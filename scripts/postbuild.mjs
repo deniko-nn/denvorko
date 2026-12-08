@@ -5,7 +5,7 @@ const { url } = JSON.parse(readFileSync(new URL('../site.config.json', import.me
 const site = url.replace(/\/$/, '')
 const today = new Date().toISOString().slice(0, 10)
 
-const pages = [['/', '1.0']]
+const pages = [['/', '1.0'], ['/services', '0.8'], ...['landing', 'corporate', 'shop', 'apps', 'rescue'].map((x) => [`/services/${x}`, '0.7'])]
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pages.map(([p, pr]) => `  <url><loc>${site}${p}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n') + '\n</urlset>\n'
 
