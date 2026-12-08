@@ -7,8 +7,13 @@ import { Preloader } from './Preloader'
 
 /** Каркас всех страниц: шапка с навигацией и пустое поле под будущие блоки. */
 export function Layout() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname]) // новая страница открывается сверху
+  const { pathname, hash } = useLocation()
+  // новая страница открывается сверху, а ссылка с #якорем — на нужном блоке
+  useEffect(() => {
+    const el = hash && document.getElementById(hash.slice(1))
+    if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
   return (
     <>
       <Preloader />

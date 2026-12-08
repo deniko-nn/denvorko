@@ -1,13 +1,28 @@
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { nav } from '../data/site'
 import GooeyNav from './GooeyNav'
 
 const items = [{ href: '/', label: 'главная' }, ...nav.map((n) => ({ href: n.to, label: n.label }))]
 
-/** Навигация-пилюля с «жидкой» плашкой; активный пункт берётся из адреса страницы. */
+/** Навигация-пилюля. «услуги» — якорь на блок главной, сами услуги живут на отдельных страницах. */
 export function SiteNav() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const active = items.findIndex((n) => (n.href === '/' ? pathname === '/' : pathname.startsWith(n.href)))
-  return <GooeyNav items={items} activeIndex={Math.max(0, active)} theme="light" onChange={(_: number, item: { href: string }) => navigate(item.href)} />
+  const [atServices, setAtServices] = useState(false)
+
+  // на главной подсвечиваем «услуги», когда блок дошёл до середины экрана
+  useEffect(() => {
+    if (pathname !== '/') { setAtServices(false); return }
+    const onScroll = () => {
+      const el = document.getElementById('services')
+      setAtServices(!!el && el.getBoundingClientRect().top < innerHeight * 0.5)
+    }
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [pathname])
+
+  const active = pathname.startsWith('/services') || atServices ? 1 : 0
+  return <GooeyNav items={items} activeIndex={active} theme="light" onChange={(_: number, item: { href: string }) => navigate(item.href)} />
 }

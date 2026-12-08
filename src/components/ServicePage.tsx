@@ -8,7 +8,7 @@ export function ServicePage({ slug }: { slug: string }) {
   const prev = ['', 'базового', 'продвинутого']
   return (
     <article className="sp">
-      <Link className="sp__back cursor-target" to="/services">все услуги</Link>
+      <Link className="sp__back cursor-target" to="/#services">все услуги</Link>
       <h1 className="sp__title">{s.name}</h1>
       <p className="sp__lead">{s.forWhom}</p>
       <p className="sp__term">срок: {s.term}</p>
@@ -21,6 +21,7 @@ export function ServicePage({ slug }: { slug: string }) {
               {i > 0 && <li className="pkg__prev">всё из {prev[i]} пакета, плюс:</li>}
               {p.items.map((t) => <li key={t}>{t}</li>)}
             </ul>
+            <Link className="pkg__btn cursor-target" to="/contact">работаем</Link>
           </section>
         ))}
       </div>
