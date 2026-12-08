@@ -9,5 +9,5 @@ export function SiteNav() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const active = items.findIndex((n) => (n.href === '/' ? pathname === '/' : pathname.startsWith(n.href)))
-  return <GooeyNav items={items} activeIndex={Math.max(0, active)} theme="light" pillColor="#fff" textColor="#000" onChange={(_: number, item: { href: string }) => navigate(item.href)} />
+  return <GooeyNav items={items} activeIndex={Math.max(0, active)} theme="light" color="#fff" activeTextColor="#000" onChange={(_: number, item: { href: string }) => navigate(item.href)} />
 }
