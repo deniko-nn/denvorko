@@ -1,6 +1,7 @@
 import { ViteReactSSG } from 'vite-react-ssg'
 import type { RouteRecord } from 'vite-react-ssg'
 import { Layout } from './components/Layout'
+import { Hero } from './components/Hero'
 import '@fontsource/montserrat/latin-500.css'
 import '@fontsource/montserrat/cyrillic-500.css'
 import './styles/global.css'
@@ -10,7 +11,7 @@ const routes: RouteRecord[] = [
   {
     path: '/',
     Component: Layout,
-    children: ['', 'services', 'work', 'about', 'contact', '*'].map((path) => ({ path: path || undefined, index: path === '' || undefined, Component: () => null })),
+    children: ['', 'services', 'work', 'about', 'contact', '*'].map((path) => ({ path: path || undefined, index: path === '' || undefined, Component: path === '' ? Hero : () => null })),
   },
 ]
 
