@@ -22,8 +22,16 @@ const SPEED = [70, 38] // мс на символ: заголовок печат�
 function useTyped(lines: string[]) {
   const [typed, setTyped] = useState<number[]>(() => lines.map(() => 0))
   useEffect(() => {
+    // печатаем только при первом заходе на сайт (пока идёт заставка, html[data-pre]); дальше текст сразу готов
+    const root = document.documentElement
+    if (!root.hasAttribute('data-pre')) {
+      setTyped(lines.map((l) => l.length))
+      return
+    }
+    let id = 0
+    const start = () => {
     const t0 = performance.now() + 500
-    const id = window.setInterval(() => {
+    id = window.setInterval(() => {
       let t = performance.now() - t0
       const next = lines.map((l, i) => {
         const n = Math.max(0, Math.min(l.length, Math.floor(t / SPEED[i])))
@@ -33,7 +41,10 @@ function useTyped(lines: string[]) {
       setTyped((old) => (old.every((v, i) => v === next[i]) ? old : next))
       if (next[next.length - 1] >= lines[lines.length - 1].length) clearInterval(id)
     }, 40)
-    return () => clearInterval(id)
+    }
+    const mo = new MutationObserver(() => { if (!root.hasAttribute('data-pre')) { mo.disconnect(); start() } }) // начинаем, когда заставка ушла
+    mo.observe(root, { attributes: true, attributeFilter: ['data-pre'] })
+    return () => { mo.disconnect(); clearInterval(id) }
   }, [lines])
   return typed
 }
