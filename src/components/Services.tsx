@@ -8,9 +8,9 @@ export function Services() {
       <h2 id="svc-title" className="svc__title">услуги</h2>
       <ol className="svc__list">
         {services.map((s) => (
-          <li key={s.slug} className="svc__row">
+          <li key={s.slug} className="svc__row cursor-target">
             <span className="svc__body">
-              <Link className="svc__name cursor-target" to={`/services/${s.slug}`}>{s.name}</Link>
+              <Link className="svc__name" to={`/services/${s.slug}`}>{s.name}</Link>
               <span className="svc__text">{s.text}</span>
               <span className="svc__term">{s.term}</span>
             </span>
