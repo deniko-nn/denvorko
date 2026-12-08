@@ -4,6 +4,8 @@ import { Layout } from './components/Layout'
 import { Home } from './components/Home'
 import '@fontsource/montserrat/latin-500.css'
 import '@fontsource/montserrat/cyrillic-500.css'
+import '@fontsource/unbounded/latin-500.css'
+import '@fontsource/unbounded/cyrillic-500.css'
 import './styles/global.css'
 
 // Пока все страницы пустые: на них только навигация. Блоки добавляем по одному.

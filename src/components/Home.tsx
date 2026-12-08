@@ -39,11 +39,12 @@ function useScrollLock(locked: boolean) {
 
 const goNext = () => document.getElementById('next')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 
-/** Одна бегущая строка: полный текст невидимо держит место (без прыжков вёрстки) и читается скринридером, печатаемый поверх. */
+/** Одна бегущая строка. Напечатанная часть и ещё не напечатанная (прозрачная) лежат в одном потоке: перенос строк и выравнивание по правому краю не прыгают.
+    Скринридер читает полный текст сразу. */
 const Line = ({ text, count, tag: Tag, className }: { text: string; count: number; tag: 'h1' | 'p'; className: string }) => (
   <Tag className={className}>
-    <span className="typed__full">{text}</span>
-    <span className="typed__now" aria-hidden="true">{text.slice(0, count)}{count > 0 && count < text.length && <i className="typed__caret" />}</span>
+    <span className="sr">{text}</span>
+    <span aria-hidden="true">{text.slice(0, count)}{count > 0 && count < text.length && <i className="typed__caret" />}<span className="typed__rest">{text.slice(count)}</span></span>
   </Tag>
 )
 
@@ -54,7 +55,7 @@ export function Home() {
   useScrollLock(!done)
   return (
     <>
-    <AsteroidBeltPlanet height="100svh" params={{ ink: '#161616', background: '#f2f1ed' }}>
+    <AsteroidBeltPlanet height="100svh" params={{ ink: '#161616', background: '#f2f1ed', center: [0.3, 0.5] }}>
       <div className="copy">
         <Line tag="h1" className="copy__title" text={LINES[0]} count={typed[0]} />
         <Line tag="p" className="copy__text" text={LINES[1]} count={typed[1]} />

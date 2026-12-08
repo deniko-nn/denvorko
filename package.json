@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/unbounded": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^6.30.6",
