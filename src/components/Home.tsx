@@ -28,17 +28,6 @@ function useTyped(lines: string[]) {
   return typed
 }
 
-/** Пока кнопка не появилась, страница не прокручивается (колесо, касание, клавиши). */
-function useScrollLock(locked: boolean) {
-  useEffect(() => {
-    if (!locked) return
-    const el = document.documentElement
-    window.scrollTo(0, 0)
-    el.style.overflow = 'hidden'
-    return () => { el.style.overflow = '' }
-  }, [locked])
-}
-
 /** Текст и кнопка берут левый край и ширину у навигации (CSS-переменные --nav-l и --nav-w) и не выходят за её длину. */
 function useNavBox() {
   useEffect(() => {
@@ -68,7 +57,7 @@ const Line = ({ text, count, tag: Tag, className }: { text: string; count: numbe
   </Tag>
 )
 
-/** Хиро: планета с поясом астероидов на светлом фоне, слева печатающийся текст, после него кнопка (до неё скролл закрыт). Ниже пустой блок-цель. */
+/** Хиро: планета с поясом астероидов на светлом фоне, слева печатающийся текст, после него кнопка. Ниже пустой блок-цель. */
 export function Home() {
   const [desktop, setDesktop] = useState(false)
   useEffect(() => {
@@ -81,7 +70,6 @@ export function Home() {
   const LINES = desktop ? DESKTOP : MOBILE
   const typed = useTyped(LINES)
   const done = typed[1] >= LINES[1].length // кнопка только после того, как текст целиком открылся
-  useScrollLock(!done)
   useNavBox()
   return (
     <>
