@@ -5,7 +5,7 @@ const { url } = JSON.parse(readFileSync(new URL('../site.config.json', import.me
 const site = url.replace(/\/$/, '')
 const today = new Date().toISOString().slice(0, 10)
 
-const pages = [['/', '1.0'], ['/services/', '0.9'], ['/work/', '0.8'], ['/about/', '0.7'], ['/contact/', '0.8']]
+const pages = [['/', '1.0']]
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pages.map(([p, pr]) => `  <url><loc>${site}${p}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n') + '\n</urlset>\n'
 
@@ -37,16 +37,12 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
 ].join('; ')
-const titles = JSON.parse(readFileSync(new URL('../src/data/titles.json', import.meta.url), 'utf8'))
 let pagesWithCsp = 0
 for (const file of walk('dist').filter((f) => f.endsWith('.html'))) {
   let html = readFileSync(file, 'utf8')
   if (!html.includes('<head>')) continue
   html = html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="${csp}">`)
-  if (!html.includes('<title')) {
-    const route = '/' + file.replace(/^dist\//, '').replace(/index\.html$/, '').replace(/\/$/, '')
-    html = html.replace('<head>', `<head><title>${titles[route] ?? titles['/']}</title>`)
-  }
+  if (!html.includes('<title')) html = html.replace('<head>', '<head><title>denvorko</title>')
   writeFileSync(file, html)
   pagesWithCsp++
 }

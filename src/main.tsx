@@ -1,7 +1,7 @@
 import { ViteReactSSG } from 'vite-react-ssg'
 import type { RouteRecord } from 'vite-react-ssg'
 import { Layout } from './components/Layout'
-import { About, Contact, Home, Services, Work } from './pages'
+import { Home } from './components/Home'
 import '@fontsource/montserrat/latin-500.css'
 import '@fontsource/montserrat/cyrillic-500.css'
 import './styles/global.css'
@@ -13,10 +13,6 @@ const routes: RouteRecord[] = [
     Component: Layout,
     children: [
       { index: true, Component: Home },
-      { path: 'services', Component: Services },
-      { path: 'work', Component: Work },
-      { path: 'about', Component: About },
-      { path: 'contact', Component: Contact },
       { path: '*', Component: Home },
     ],
   },
