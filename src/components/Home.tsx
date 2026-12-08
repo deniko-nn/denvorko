@@ -37,6 +37,24 @@ function useScrollLock(locked: boolean) {
   }, [locked])
 }
 
+/** Текст и кнопка берут левый край и ширину у навигации (CSS-переменные --nav-l и --nav-w) и не выходят за её длину. */
+function useNavBox() {
+  useEffect(() => {
+    const nav = document.querySelector('.gooey-nav')
+    if (!nav) return
+    const root = document.documentElement.style
+    const sync = () => {
+      const r = nav.getBoundingClientRect()
+      root.setProperty('--nav-l', `${r.left}px`)
+      root.setProperty('--nav-w', `${r.width}px`)
+    }
+    sync()
+    const ro = new ResizeObserver(sync)
+    ro.observe(nav)
+    return () => ro.disconnect()
+  }, [])
+}
+
 const goNext = () => document.getElementById('next')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 
 /** Одна бегущая строка. Напечатанная часть и ещё не напечатанная (прозрачная) лежат в одном потоке: перенос строк и выравнивание по правому краю не прыгают.
@@ -53,9 +71,10 @@ export function Home() {
   const typed = useTyped(LINES)
   const done = typed[1] >= LINES[1].length // кнопка только после того, как текст целиком открылся
   useScrollLock(!done)
+  useNavBox()
   return (
     <>
-    <AsteroidBeltPlanet height="100svh" params={{ ink: '#161616', background: '#f2f1ed', center: [0.3, 0.5] }}>
+    <AsteroidBeltPlanet height="100svh" params={{ ink: '#161616', background: '#f2f1ed' }}>
       <div className="copy">
         <Line tag="h1" className="copy__title" text={LINES[0]} count={typed[0]} />
         <Line tag="p" className="copy__text" text={LINES[1]} count={typed[1]} />
