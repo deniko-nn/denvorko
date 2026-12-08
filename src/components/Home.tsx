@@ -1,16 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Services } from './Services'
 import StarBorder from './StarBorder'
 
 // на компьютере строки разбиты вручную (\n), на телефоне переносятся сами; всё со строчной буквы, кроме имён
 type PlanetComponent = typeof import('./AsteroidBeltPlanet').default
 
-/** Планета (three.js) грузится отдельным куском уже после появления текста, чтобы страница открывалась сразу. */
+/** Планета (three.js) загружается и запускается, только когда хиро реально на экране:
+    переход на главную сразу к блоку услуг не тратит секунду на WebGL, которого пользователь не видит. */
 function LazyPlanet({ children, ...props }: { children: React.ReactNode; params: object; height: string }) {
   const [Planet, setPlanet] = useState<PlanetComponent | null>(null)
-  useEffect(() => { import('./AsteroidBeltPlanet').then((m) => setPlanet(() => m.default)) }, [])
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || Planet) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio <= 0) return
+      io.disconnect()
+      import('./AsteroidBeltPlanet').then((m) => setPlanet(() => m.default))
+    }, { threshold: [0, 0.01] })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [Planet])
   if (Planet) return <Planet {...props}>{children}</Planet>
-  return <section className="abp" style={{ height: props.height }}><div className="abp__over">{children}</div></section>
+  return <section ref={ref} className="abp" style={{ height: props.height }}><div className="abp__over">{children}</div></section>
 }
 
 const MOBILE = ['привет, меня зовут Дэн', 'занимаюсь разработкой сайтов и их продвижением']

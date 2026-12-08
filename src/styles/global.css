@@ -50,7 +50,7 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 .svc__name { color: inherit; text-decoration: none; font-family: Unbounded, Montserrat, system-ui, sans-serif; font-size: clamp(18px, 2.6vw, 32px); font-weight: 500; line-height: 1.15; }
 .svc__text { max-width: 52ch; font-size: clamp(14px, 1.5vw, 16px); line-height: 1.5; opacity: .75; }
 .svc__term { font-size: 13px; letter-spacing: .04em; opacity: .55; }
-.svc__name::after { content: ''; position: absolute; inset: 0; } /* вся строка кликабельна */
+.svc__name::after { content: ''; position: absolute; inset: 0; z-index: 1; } /* вся строка кликабельна */
 .svc__name:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 @media (hover: hover) { .svc__row:hover, .svc__row:focus-within { background: var(--obsidian); color: var(--pearl); } }
 @media (min-width: 900px) {

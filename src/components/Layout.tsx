@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { SiteNav } from './SiteNav'
 import TargetCursor from './TargetCursor'
@@ -15,9 +15,12 @@ const BACKGROUND: 'orbit' | 'image' | 'grid' | 'mosaic' = 'orbit' // orbit — �
 export function Layout() {
   const { pathname, hash } = useLocation()
   // новая страница открывается сверху, а ссылка с #якорем — на нужном блоке
+  const prevPath = useRef(pathname)
   useEffect(() => {
+    const fromOtherPage = prevPath.current !== pathname // пришли с другой страницы: без плавной прокрутки через хиро
+    prevPath.current = pathname
     const el = hash && document.getElementById(hash.slice(1))
-    if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    if (el) el.scrollIntoView({ behavior: fromOtherPage || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     else window.scrollTo(0, 0)
   }, [pathname, hash])
   return (
