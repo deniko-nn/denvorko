@@ -37,11 +37,16 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
 ].join('; ')
+const titles = JSON.parse(readFileSync(new URL('../src/data/titles.json', import.meta.url), 'utf8'))
 let pagesWithCsp = 0
 for (const file of walk('dist').filter((f) => f.endsWith('.html'))) {
   let html = readFileSync(file, 'utf8')
   if (!html.includes('<head>')) continue
   html = html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="${csp}">`)
+  if (!html.includes('<title')) {
+    const route = '/' + file.replace(/^dist\//, '').replace(/index\.html$/, '').replace(/\/$/, '')
+    html = html.replace('<head>', `<head><title>${titles[route] ?? titles['/']}</title>`)
+  }
   writeFileSync(file, html)
   pagesWithCsp++
 }
