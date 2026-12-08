@@ -39,3 +39,9 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 
 /* мозаика на весь экран, 5% непрозрачности, позади всего (z-index -9999); клики пропускает. Фон html рисуется под ней, у body и пустого блока фона нет, иначе они её закрыли бы */
 .holo { position: fixed; inset: 0; z-index: -9999; opacity: 0.05; pointer-events: none; }
+
+/* заставка первого захода: видна только пока html[data-pre] */
+.pre { display: none; position: fixed; inset: 0; z-index: 10000; align-items: center; justify-content: center; background: var(--pearl); color: var(--obsidian); transition: opacity .45s ease; }
+html[data-pre] .pre { display: flex; }
+.pre--out { opacity: 0; pointer-events: none; }
+html[data-pre] { overflow: hidden; }
