@@ -8,7 +8,16 @@
 <link rel="icon" href="%BASE_URL%assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="%BASE_URL%assets/img/apple-touch-icon.png">
 <link rel="manifest" href="%BASE_URL%site.webmanifest">
-<script>try{if(!localStorage.getItem("dv-seen"))document.documentElement.setAttribute("data-pre","")}catch(e){}</script>
+<style>
+/* заставка первого захода: стили здесь, а не в css-файле, чтобы она работала, даже если файлы сайта не загрузились; сама исчезает через 7 с */
+.pre{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;background:#f2f1ed;color:#161616;transition:opacity .45s ease}
+html[data-pre] .pre{display:flex;animation:pre-off .01s 7s forwards}
+.pre--out{opacity:0;pointer-events:none}
+@keyframes pre-off{to{opacity:0;visibility:hidden;pointer-events:none}}
+</style>
+<script>try{if(!localStorage.getItem("dv-seen"))document.documentElement.setAttribute("data-pre","")}catch(e){}
+// если скрипт сайта не загрузился (устаревший кэш после обновления), один раз перезагружаем страницу
+try{addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="SCRIPT"&&!sessionStorage.getItem("dv-reload")){sessionStorage.setItem("dv-reload","1");location.reload()}},true)}catch(e){}</script>
 </head>
 <body>
 <div id="root"></div>

@@ -1745,10 +1745,11 @@ export default function AsteroidBeltPlanet({
         raf = requestAnimationFrame(frame)
       }
     }
+    // ratio > 0: касание краем (hero ровно над экраном) не считается «на экране»
     const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting
+      onScreen = entry.isIntersecting && entry.intersectionRatio > 0
       wake()
-    })
+    }, { threshold: [0, 0.01] })
     io.observe(root)
     const onVisibility = () => {
       if (document.hidden) {
