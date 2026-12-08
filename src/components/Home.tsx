@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Services } from './Services'
 import AsteroidBeltPlanet from './AsteroidBeltPlanet'
 import StarBorder from './StarBorder'
 
@@ -46,7 +47,7 @@ function useNavBox() {
   }, [])
 }
 
-const goNext = () => document.getElementById('next')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+const goNext = () => document.getElementById('services')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 
 /** Одна бегущая строка. Напечатанная часть и ещё не напечатанная (прозрачная) лежат в одном потоке: перенос строк и выравнивание по правому краю не прыгают.
     Скринридер читает полный текст сразу. */
@@ -84,7 +85,7 @@ export function Home() {
         </div>
       </div>
     </AsteroidBeltPlanet>
-    <section id="next" className="next" aria-label="следующий блок" />
+    <Services />
     </>
   )
 }
