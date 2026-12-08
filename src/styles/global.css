@@ -16,13 +16,11 @@ main { min-height: 100dvh; }
 .abp__canvas, .abp__fill, .abp__over { position: absolute; inset: 0; }
 .abp__canvas { display: block; }
 .abp__over { z-index: 10; }
-/* пилюля навигации читается на тёмном фоне */
-.gooey-nav--framed { background: rgba(242,241,237,.92) !important; }
 
 /* текст хиро слева: на телефоне внизу, на компьютере по центру высоты; сверху лежит слой планеты, поэтому клики пропускаем */
 .copy { position: absolute; left: max(env(safe-area-inset-left), 20px); right: 20px; bottom: 56px; display: grid; gap: 16px; justify-items: start; pointer-events: none; }
 .copy__title { margin: 0; font-size: clamp(30px, 8vw, 64px); line-height: 1.08; font-weight: 500; letter-spacing: -0.02em; max-width: 14ch; }
-.copy__text { margin: 0; font-size: clamp(16px, 2.4vw, 22px); line-height: 1.45; max-width: 30ch; color: rgba(242,241,237,.8); }
+.copy__text { margin: 0; font-size: clamp(16px, 2.4vw, 22px); line-height: 1.45; max-width: 30ch; color: rgba(22,22,22,.72); }
 .typed__full { opacity: 0; } /* не visibility: скринридер должен читать весь текст сразу */
 .typed__now { position: absolute; inset: 0; }
 .copy__title, .copy__text { position: relative; }
@@ -31,3 +29,6 @@ main { min-height: 100dvh; }
 .copy__btn { opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; }
 .copy__btn--on { opacity: 1; transform: none; pointer-events: auto; }
 @media (min-width: 900px) { .copy { left: 40px; top: 50%; bottom: auto; transform: translateY(-50%); max-width: 44vw; } }
+
+/* следующий блок: пока пустой, нужен как цель прокрутки от кнопки хиро */
+.next { min-height: 100svh; background: var(--pearl); scroll-margin-top: 0; }

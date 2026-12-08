@@ -26,6 +26,19 @@ function useTyped(lines: string[]) {
   return typed
 }
 
+/** Пока кнопка не появилась, страница не прокручивается (колесо, касание, клавиши). */
+function useScrollLock(locked: boolean) {
+  useEffect(() => {
+    if (!locked) return
+    const el = document.documentElement
+    window.scrollTo(0, 0)
+    el.style.overflow = 'hidden'
+    return () => { el.style.overflow = '' }
+  }, [locked])
+}
+
+const goNext = () => document.getElementById('next')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+
 /** Одна бегущая строка: полный текст невидимо держит место (без прыжков вёрстки) и читается скринридером, печатаемый поверх. */
 const Line = ({ text, count, tag: Tag, className }: { text: string; count: number; tag: 'h1' | 'p'; className: string }) => (
   <Tag className={className}>
@@ -34,21 +47,25 @@ const Line = ({ text, count, tag: Tag, className }: { text: string; count: numbe
   </Tag>
 )
 
-/** Хиро: планета с поясом астероидов, слева печатающийся текст, после него кнопка. */
+/** Хиро: планета с поясом астероидов на светлом фоне, слева печатающийся текст, после него кнопка (до неё скролл закрыт). Ниже пустой блок-цель. */
 export function Home() {
   const typed = useTyped(LINES)
   const done = typed[1] >= LINES[1].length // кнопка только после того, как текст целиком открылся
+  useScrollLock(!done)
   return (
-    <AsteroidBeltPlanet height="100svh" params={{ ink: '#f2f1ed', background: '#161616' }}>
+    <>
+    <AsteroidBeltPlanet height="100svh" params={{ ink: '#161616', background: '#f2f1ed' }}>
       <div className="copy">
         <Line tag="h1" className="copy__title" text={LINES[0]} count={typed[0]} />
         <Line tag="p" className="copy__text" text={LINES[1]} count={typed[1]} />
         <div className={`copy__btn${done ? ' copy__btn--on' : ''}`} inert={!done}>
-          <StarBorder className="cursor-target" color="#710014" trailColor="#710014" duration={6} direction="clockwise" stars={1} trailLength={0.3} thickness={1} radius={12} glow={0.7} hover="lap" sparkle clickPulse theme="light" backgroundColor="#f2f1ed" textColor="#161616">
+          <StarBorder className="cursor-target" color="#710014" trailColor="#710014" duration={6} direction="clockwise" stars={1} trailLength={0.3} thickness={1} radius={12} glow={0.7} hover="lap" sparkle clickPulse theme="light" backgroundColor="#161616" textColor="#f2f1ed" onClick={goNext}>
             полетели
           </StarBorder>
         </div>
       </div>
     </AsteroidBeltPlanet>
+    <section id="next" className="next" aria-label="Следующий блок" />
+    </>
   )
 }
