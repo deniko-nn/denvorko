@@ -792,7 +792,8 @@ void main() {
     float L = tone(fc / uRes);
     v = clamp(L + uGrain * 0.03 * (hash12(fc) - 0.5), 0.0, 1.0);
   }
-  gl_FragColor = vec4(mix(uBg, uInk, v), 1.0);
+  // прозрачный холст: тот же mix(фон, чернила, v), но фон не рисуем, а отдаём как альфу (premultiplied)
+  gl_FragColor = vec4(uInk * v, v);
 }
 `
 
@@ -1621,7 +1622,7 @@ export default function AsteroidBeltPlanet({
 
     let renderer: THREE.WebGLRenderer
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" })
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" })
     } catch {
       setFailed(true)
       return
@@ -1844,7 +1845,7 @@ export default function AsteroidBeltPlanet({
     <section
       ref={rootRef}
       className={"abp " + className}
-      style={{ height: cssHeight, backgroundColor: P.background, color: P.ink, cursor: interactive && !reduced ? "grab" : undefined, touchAction: interactive ? "pan-y" : undefined, userSelect: interactive && !reduced ? "none" : undefined }}
+      style={{ height: cssHeight, backgroundColor: "transparent", color: P.ink, cursor: interactive && !reduced ? "grab" : undefined, touchAction: interactive ? "pan-y" : undefined, userSelect: interactive && !reduced ? "none" : undefined }}
       aria-label={ariaLabel}
     >
       {failed ? (
