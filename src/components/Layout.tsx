@@ -4,6 +4,7 @@ import { SiteNav } from './SiteNav'
 import TargetCursor from './TargetCursor'
 import { OrbitBackground } from './OrbitBackground'
 import { Preloader } from './Preloader'
+import { Footer } from './Footer'
 
 /** Каркас всех страниц: шапка с навигацией и пустое поле под будущие блоки. */
 export function Layout() {
@@ -26,6 +27,7 @@ export function Layout() {
       <div className="holo" aria-hidden="true"><OrbitBackground /></div>
       <header className="top"><SiteNav /></header>
       <main><Outlet /></main>
+      <Footer />
     </>
   )
 }

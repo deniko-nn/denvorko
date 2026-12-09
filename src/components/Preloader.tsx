@@ -13,7 +13,7 @@ export function Preloader() {
     const root = document.documentElement
     if (!root.hasAttribute('data-pre')) { setPhase('gone'); return }
     // пока заставка закрывает сайт, до него нельзя дотянуться табом и скринридером
-    const behind = document.querySelectorAll('header.top, main')
+    const behind = document.querySelectorAll('header.top, main, footer')
     behind.forEach((e) => e.setAttribute('inert', ''))
     const t0 = performance.now()
     const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise<void>((r) => addEventListener('load', () => r(), { once: true }))
