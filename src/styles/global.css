@@ -126,4 +126,4 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 .prj__text { font-size: 15px; line-height: 1.5; opacity: .75; max-width: 46ch; }
 @media (hover: hover) { .prj__card:hover .prj__name { color: var(--crimson); } }
 .prj__card:focus-visible { outline: 2px solid var(--crimson); outline-offset: 4px; }
-.foot__brand { justify-self: start; display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-family: Unbounded, Montserrat, system-ui, sans-serif; font-size: 20px; font-weight: 500; }
+.foot__brand { justify-self: start; display: inline-flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; font-family: Unbounded, Montserrat, system-ui, sans-serif; font-size: 20px; font-weight: 500; }
