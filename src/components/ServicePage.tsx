@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { services } from '../data/services'
 import PixelCard from './PixelCard'
 import { Seo } from './Seo'
-import site from '../../site.config.json'
 
 /** Страница одной услуги: описание и три накопительных пакета. */
 export function ServicePage({ slug }: { slug: string }) {
@@ -30,7 +29,7 @@ export function ServicePage({ slug }: { slug: string }) {
                 {i > 0 && <li className="pkg__prev">всё из {prev[i]} пакета и ещё:</li>}
                 {p.items.map((t) => <li key={t}>{t}</li>)}
               </ul>
-              <a className="pkg__btn cursor-target" href={site.telegram} target="_blank" rel="noopener noreferrer">работаем</a>
+              <Link className="pkg__btn cursor-target" to="/contact">работаем</Link>
             </div>
           </PixelCard>
         ))}

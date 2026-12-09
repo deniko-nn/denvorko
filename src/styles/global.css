@@ -114,3 +114,15 @@ h1, h2, h3 { font-family: Unbounded, Montserrat, system-ui, sans-serif; }
 .form__bot { position: absolute; left: -9999px; }
 .form__err { margin: 0; color: var(--crimson); font-size: 14px; }
 .form__done { margin: 0; max-width: 560px; padding: 20px; border: 1px solid var(--obsidian); font-size: 18px; }
+
+/* проекты */
+.prj { box-sizing: border-box; display: grid; gap: clamp(28px, 5vw, 64px); padding: clamp(96px, 10vw, 140px) max(env(safe-area-inset-right), clamp(16px, 4vw, 40px)) clamp(64px, 8vw, 120px) max(env(safe-area-inset-left), clamp(16px, 4vw, 40px)); scroll-margin-top: 0; }
+.prj__list { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 32px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.prj__card { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+.prj__card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--obsidian); background: rgba(22, 22, 22, .06); }
+.prj__name { margin-top: 10px; font-family: Unbounded, Montserrat, system-ui, sans-serif; font-size: clamp(18px, 2vw, 24px); font-weight: 500; }
+.prj__kind { font-size: 13px; letter-spacing: .04em; opacity: .55; }
+.prj__text { font-size: 15px; line-height: 1.5; opacity: .75; max-width: 46ch; }
+@media (hover: hover) { .prj__card:hover .prj__name { color: var(--crimson); } }
+.prj__card:focus-visible { outline: 2px solid var(--crimson); outline-offset: 4px; }
+.foot__brand { justify-self: start; display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-family: Unbounded, Montserrat, system-ui, sans-serif; font-size: 20px; font-weight: 500; }

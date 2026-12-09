@@ -4,9 +4,7 @@ import { services } from '../data/services'
 import site from '../../site.config.json'
 
 const rows = [
-  ['телеграм', site.telegramHandle, site.telegram],
   ['почта', site.email, `mailto:${site.email}`],
-  ['github', 'deniko-nn', site.github],
 ]
 
 /** Страница «контакты»: форма заявки и ссылки из site.config.json.
@@ -20,8 +18,9 @@ export function Contact() {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const text = `нужно: ${what}\n${f.get('msg') || ''}`.trim()
-    if (!site.formKey) { // shortcut: без ключа сервиса форм заявка уходит черновиком в телеграм
-      window.open(`${site.telegram}?text=${encodeURIComponent(`привет, меня зовут ${f.get('name')}.\n${text}\nсвязаться: ${f.get('how')}`)}`, '_blank', 'noopener')
+    if (!site.formKey) { // shortcut: без ключа сервиса форм заявка уходит черновиком письма
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent('заявка с сайта')}&body=${encodeURIComponent(`${f.get('name')}, ${f.get('how')}
+${text}`)}`
       return
     }
     setState('sending')
@@ -55,7 +54,7 @@ export function Contact() {
           <label>расскажите о задаче<textarea name="msg" rows={4} /></label>
           <input name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="form__bot" />
           <button className="pkg__btn cursor-target" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'отправляю…' : 'отправить заявку'}</button>
-          {state === 'error' && <p className="form__err" role="alert">не получилось отправить. напишите в <a href={site.telegram} target="_blank" rel="noopener noreferrer">телеграм</a> или на <a href={`mailto:${site.email}`}>почту</a>.</p>}
+          {state === 'error' && <p className="form__err" role="alert">не получилось отправить. напишите на <a href={`mailto:${site.email}`}>почту</a>.</p>}
         </form>
       )}
       <ul className="svc__list" style={{ marginTop: 'clamp(16px, 3vw, 40px)' }}>

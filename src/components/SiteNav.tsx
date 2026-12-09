@@ -9,14 +9,14 @@ const items = [{ href: '/', label: 'главная' }, ...nav.map((n) => ({ href
 export function SiteNav() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const [atServices, setAtServices] = useState(false)
+  const [section, setSection] = useState(0) // 0 хиро, 1 услуги, 2 проекты
 
-  // на главной подсвечиваем «услуги», когда блок дошёл до середины экрана
+  // на главной подсвечиваем «услуги» и «проекты», когда блок дошёл до середины экрана
   useEffect(() => {
-    if (pathname !== '/') { setAtServices(false); return }
+    if (pathname !== '/') { setSection(0); return }
     const onScroll = () => {
-      const el = document.getElementById('services')
-      setAtServices(!!el && el.getBoundingClientRect().top < innerHeight * 0.5)
+      const passed = (id: string) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight * 0.5
+      setSection(passed('projects') ? 2 : passed('services') ? 1 : 0)
     }
     onScroll()
     addEventListener('scroll', onScroll, { passive: true })
@@ -27,11 +27,10 @@ export function SiteNav() {
   const go = (href: string) => {
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     if (pathname === '/' && href === '/') { window.scrollTo({ top: 0, behavior }); navigate('/', { replace: true }) }
-    else if (pathname === '/' && href === '/#services') document.getElementById('services')?.scrollIntoView({ behavior })
-    else if (href.startsWith('http')) window.open(href, '_blank', 'noopener')
+    else if (pathname === '/' && href.startsWith('/#')) document.getElementById(href.slice(2))?.scrollIntoView({ behavior })
     else navigate(href)
   }
 
-  const active = pathname.startsWith('/about') ? 2 : pathname.startsWith('/contact') ? 3 : pathname.startsWith('/services') || atServices ? 1 : 0
+  const active = pathname.startsWith('/about') ? 3 : pathname.startsWith('/contact') ? 4 : pathname.startsWith('/services') ? 1 : section
   return <GooeyNav items={items} activeIndex={active} theme="light" onChange={(_: number, item: { href: string }) => go(item.href)} />
 }

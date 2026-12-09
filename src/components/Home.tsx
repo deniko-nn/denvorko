@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Services } from './Services'
+import { Projects } from './Projects'
 import { Seo } from './Seo'
 import StarBorder from './StarBorder'
 
@@ -120,6 +121,7 @@ export function Home() {
       </div>
     </LazyPlanet>
     <Services />
+    <Projects />
     </>
   )
 }
