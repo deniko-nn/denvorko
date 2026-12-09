@@ -2,6 +2,8 @@ import { ViteReactSSG } from 'vite-react-ssg'
 import type { RouteRecord } from 'vite-react-ssg'
 import { Layout } from './components/Layout'
 import { Home } from './components/Home'
+import { About } from './components/About'
+import { Contact } from './components/Contact'
 import { NotFound } from './components/NotFound'
 import { ServicePage } from './components/ServicePage'
 import { services } from './data/services'
@@ -19,6 +21,8 @@ const routes: RouteRecord[] = [
     children: [
       { index: true, Component: Home },
       ...services.map((s) => ({ path: `services/${s.slug}`, element: <ServicePage slug={s.slug} /> })),
+      { path: 'about', Component: About },
+      { path: 'contact', Component: Contact },
       { path: '404', Component: NotFound },
       { path: '*', Component: NotFound },
     ],

@@ -32,6 +32,6 @@ export function SiteNav() {
     else navigate(href)
   }
 
-  const active = pathname.startsWith('/services') || atServices ? 1 : 0
+  const active = pathname.startsWith('/about') ? 2 : pathname.startsWith('/contact') ? 3 : pathname.startsWith('/services') || atServices ? 1 : 0
   return <GooeyNav items={items} activeIndex={active} theme="light" onChange={(_: number, item: { href: string }) => go(item.href)} />
 }
