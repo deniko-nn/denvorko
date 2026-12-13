@@ -8,12 +8,12 @@ import { Item, Reveal, Stagger } from '../lib/motion'
 
 /** Цвета кубиков берём из CSS-переменных темы и обновляем при её переключении (WebGL не понимает var()). */
 function useThemeColors() {
-  const [c, setC] = useState({ face: '#171b24', edge: '#9aa3b5', accent: '#c5f36b' })
+  const [c, setC] = useState({ face: '#171b24', edge: '#9aa3b5', fg: '#f3f5f9', accent: '#c5f36b' })
   useEffect(() => {
     const read = () => {
       const cs = getComputedStyle(document.documentElement)
       const v = (n: string, d: string) => cs.getPropertyValue(n).trim() || d
-      setC({ face: v('--surface', '#171b24'), edge: v('--muted', '#9aa3b5'), accent: v('--accent', '#c5f36b') })
+      setC({ face: v('--surface', '#171b24'), edge: v('--muted', '#9aa3b5'), fg: v('--fg', '#f3f5f9'), accent: v('--accent', '#c5f36b') })
     }
     read()
     const mo = new MutationObserver(read)
@@ -22,6 +22,20 @@ function useThemeColors() {
   }, [])
   return c
 }
+
+// Буква «d» из кубиков (сетка 10×10): '#' горит цветом текста, '*' акцентом (подчёркивание, как в логотипе).
+const D = [
+  '..........',
+  '......#...',
+  '......#...',
+  '..#####...',
+  '..#...#...',
+  '..#...#...',
+  '..#...#...',
+  '..#####...',
+  '......**..',
+  '..........',
+]
 
 export function About() {
   const colors = useThemeColors()
@@ -35,8 +49,8 @@ export function About() {
             </div>
           ) : (
             <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-lg border border-line bg-surface">
-              <Cubes gridSize={10} gap={0.3} radius={3} maxAngle={45} edgeStyle="dotted" faceColor={colors.face} edgeColor={colors.edge} rippleColor={colors.accent} />
-              <Logo className="pointer-events-none absolute left-1/2 top-1/2 size-[30%] -translate-x-1/2 -translate-y-1/2 text-fg" />
+              <Cubes gridSize={10} gap={0.3} radius={3} maxAngle={45} edgeStyle="dotted" pattern={D} faceColor={colors.face} edgeColor={colors.edge} litColor={colors.fg} rippleColor={colors.accent}
+                fallback={<Logo className="absolute left-1/2 top-1/2 size-[30%] -translate-x-1/2 -translate-y-1/2 text-fg" />} />
             </div>
           )}
         </Reveal>

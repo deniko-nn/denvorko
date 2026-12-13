@@ -1,5 +1,5 @@
 // Основа: компонент Cubes по мотивам работы Can Tastemel (лендинг lambda.ai), cantastemel.com. Портирован в TypeScript, стили заменены на Tailwind.
-import { useEffect, useRef, type HTMLAttributes } from 'react'
+import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react'
 
 const VERTEX = `#version 300 es
 in vec3 aPosition;
@@ -8,11 +8,13 @@ in vec2 aUv;
 in vec2 aCenter;
 in vec4 aRotation;
 in vec2 aState;
+in float aLit;
 uniform mat4 uProjection;
 uniform float uSize;
 out vec3 vNormal;
 out vec2 vUv;
 out float vFlash;
+out float vLit;
 
 vec3 turn(vec4 q, vec3 v) {
   return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v);
@@ -23,6 +25,7 @@ void main() {
   vNormal = turn(aRotation, aNormal);
   vUv = aUv;
   vFlash = aState.x;
+  vLit = aLit;
   gl_Position = uProjection * vec4(vec3(aCenter, 0.0) + local, 1.0);
 }`
 
@@ -31,7 +34,9 @@ precision highp float;
 in vec3 vNormal;
 in vec2 vUv;
 in float vFlash;
+in float vLit;
 uniform vec3 uFace;
+uniform vec3 uLit;
 uniform vec3 uEdge;
 uniform vec3 uRipple;
 uniform vec3 uLight;
@@ -69,6 +74,11 @@ void main() {
   vec3 face = mix(uFace, uEdge, side * mix(0.12, 0.42, toward) * uShading);
   face = mix(face, uRipple, vFlash * 0.22);
   vec3 edge = mix(uEdge, uRipple, vFlash);
+  // «Горящие» кубики (буква): сплошная заливка, боковые грани темнее; vLit > 1.5 красит в цвет ряби (акцент).
+  float lk = min(vLit, 1.0);
+  vec3 lit = (vLit > 1.5 ? uRipple : uLit) * (1.0 - side * (0.5 - 0.25 * toward));
+  face = mix(face, lit, lk);
+  edge = mix(edge, lit, lk);
   vec3 color = mix(face, edge, cover);
   float alpha = mix(uOpacity, 1.0, cover);
   outColor = vec4(color * alpha, alpha);
@@ -123,7 +133,7 @@ const link = (gl: WebGL2RenderingContext) => {
   if (!vertex || !fragment || !program) return null
   gl.attachShader(program, vertex)
   gl.attachShader(program, fragment)
-  ;['aPosition', 'aNormal', 'aUv', 'aCenter', 'aRotation', 'aState'].forEach((name, index) => gl.bindAttribLocation(program, index, name))
+  ;['aPosition', 'aNormal', 'aUv', 'aCenter', 'aRotation', 'aState', 'aLit'].forEach((name, index) => gl.bindAttribLocation(program, index, name))
   gl.linkProgram(program)
   gl.deleteShader(vertex)
   gl.deleteShader(fragment)
@@ -206,6 +216,9 @@ type Props = {
   autoAnimate?: boolean
   rippleOnClick?: boolean
   rippleColor?: string
+  litColor?: string // цвет кубиков из pattern
+  pattern?: string[] // по строке на ряд сетки: '#' горит litColor, '*' горит цветом ряби, остальное пусто. Читается при создании сетки
+  fallback?: ReactNode // показывается, если WebGL2 недоступен
   rippleSpeed?: number
   intro?: boolean
   paused?: boolean
@@ -216,16 +229,17 @@ type Props = {
 export function Cubes({
   gridSize = 10, gap = 0.18, faceColor = '#120F17', edgeColor = '#ffffff', edgeWidth = 1, edgeStyle = 'solid', faceOpacity = 1,
   shading = 0.6, maxAngle = 45, radius = 3, speed = 1, bounce = 0.4, brush = 1, perspective = 0, autoAnimate = true,
-  rippleOnClick = true, rippleColor = '#ffffff', rippleSpeed = 1, intro = true, paused = false, dpr, className = '', ...rest
+  rippleOnClick = true, rippleColor = '#ffffff', litColor = '#ffffff', pattern, fallback, rippleSpeed = 1, intro = true, paused = false, dpr, className = '', ...rest
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wakeRef = useRef<(() => void) | null>(null)
+  const [failed, setFailed] = useState(false)
   const settings = {
     gridSize: Math.round(clamp(gridSize, 1, 40)), gap: clamp(gap, 0, 0.9), faceColor: String(faceColor), edgeColor: String(edgeColor),
     edgeWidth: Math.max(0, edgeWidth), edgeStyle, faceOpacity: clamp(faceOpacity, 0, 1), shading: Math.max(0, shading), maxAngle,
     radius: Math.max(0.5, radius), speed: Math.max(0.05, speed), bounce: clamp(bounce, 0, 1), brush: Math.max(0, brush),
-    perspective: clamp(perspective, 0, 1), autoAnimate, rippleOnClick, rippleColor: String(rippleColor),
+    perspective: clamp(perspective, 0, 1), autoAnimate, rippleOnClick, rippleColor: String(rippleColor), litColor: String(litColor), pattern,
     rippleSpeed: Math.max(0.05, rippleSpeed), intro, paused, dpr,
   }
   const settingsRef = useRef(settings)
@@ -235,9 +249,11 @@ export function Cubes({
     const container = containerRef.current
     const canvas = canvasRef.current
     const gl = canvas?.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true, stencil: false })
-    if (!container || !canvas || !gl) return undefined
-    const shader = link(gl)
-    if (!shader) return undefined
+    const shader = gl ? link(gl) : null
+    if (!container || !canvas || !gl || !shader) {
+      setFailed(true)
+      return undefined
+    }
 
     const cube = buildCube()
     const vao = gl.createVertexArray()
@@ -256,9 +272,9 @@ export function Cubes({
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, cube.indices, gl.STATIC_DRAW)
     const instanceBuffer = gl.createBuffer()
     gl.bindBuffer(gl.ARRAY_BUFFER, instanceBuffer)
-    ;[[3, 2, 0], [4, 4, 8], [5, 2, 24]].forEach(([location, size, offset]) => {
+    ;[[3, 2, 0], [4, 4, 8], [5, 2, 24], [6, 1, 32]].forEach(([location, size, offset]) => {
       gl.enableVertexAttribArray(location)
-      gl.vertexAttribPointer(location, size, gl.FLOAT, false, 32, offset)
+      gl.vertexAttribPointer(location, size, gl.FLOAT, false, 36, offset)
       gl.vertexAttribDivisor(location, 1)
     })
 
@@ -292,6 +308,7 @@ export function Cubes({
     let glow = new Float32Array(0)
     const rings: { x: number; y: number; born: number }[] = []
     let delays = new Float32Array(0)
+    let lit = new Float32Array(0)
     let instances = new Float32Array(0)
     let clock = 0
     let introClock = settingsRef.current.intro && !reduce ? 0 : 99
@@ -309,12 +326,16 @@ export function Cubes({
       wy = new Float32Array(grid.count)
       glow = new Float32Array(grid.count)
       delays = new Float32Array(grid.count)
-      instances = new Float32Array(grid.count * 8)
+      instances = new Float32Array(grid.count * 9)
+      lit = new Float32Array(grid.count)
+      const rows = settingsRef.current.pattern
       const center = (size - 1) / 2
       for (let i = 0; i < grid.count; i++) {
         const col = i % size
         const row = Math.floor(i / size)
         delays[i] = Math.hypot(col - center, row - center) / Math.max(1, size / 2)
+        const mark = rows?.[row]?.[col]
+        lit[i] = mark === '#' ? 1 : mark === '*' ? 2 : 0
       }
     }
 
@@ -352,6 +373,7 @@ export function Cubes({
       gl.uniform3fv(u.uFace, toRgb(s.faceColor))
       gl.uniform3fv(u.uEdge, toRgb(s.edgeColor))
       gl.uniform3fv(u.uRipple, toRgb(s.rippleColor))
+      gl.uniform3fv(u.uLit, toRgb(s.litColor))
       const light = [-0.42, 0.55, 0.72]
       const length = Math.hypot(...light)
       gl.uniform3f(u.uLight, light[0] / length, light[1] / length, light[2] / length)
@@ -489,12 +511,13 @@ export function Cubes({
         const tilt = [0, 0, 0, 1]
         toRotation(rx[i], ry[i], tilt, 0)
         const turn = [Math.sin(tumble / 2), 0, 0, Math.cos(tumble / 2)]
-        const base = i * 8
+        const base = i * 9
         instances[base] = cx
         instances[base + 1] = cy
         multiply(tilt, turn, instances, base + 2)
         instances[base + 6] = glow[i]
         instances[base + 7] = grow
+        instances[base + 8] = lit[i]
       }
       if (introClock >= INTRO_SECONDS + 0.6 && introClock < 99) introClock = 99
       return moving || live || rings.length > 0 || (engaged && speedNow > 0.01) || Math.abs((engaged ? 1 : 0) - cursor.weight) > 0.002
@@ -613,6 +636,7 @@ export function Cubes({
   return (
     <div ref={containerRef} className={`relative size-full touch-pan-y overflow-hidden ${className}`} {...rest}>
       <canvas ref={canvasRef} className="absolute inset-0 block size-full" aria-hidden="true" />
+      {failed && fallback}
     </div>
   )
 }
