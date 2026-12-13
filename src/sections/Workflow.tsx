@@ -1,35 +1,50 @@
-import { useRef } from 'react'
-import { m, useInView, useScroll, useSpring } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, m, useInView } from 'framer-motion'
 import { steps } from '../content/text'
 import { Section } from '../components/ui'
 import { Reveal } from '../lib/motion'
 
-function Step({ n, title, text }: { n: number; title: string; text: string }) {
+const pad = (n: number) => String(n + 1).padStart(2, '0')
+
+function Step({ i, title, text, on, onReach }: { i: number; title: string; text: string; on: boolean; onReach: (i: number) => void }) {
   const ref = useRef<HTMLLIElement>(null)
   const reached = useInView(ref, { margin: '-45% 0px -45% 0px', amount: 'some' })
+  useEffect(() => { if (reached) onReach(i) }, [reached, i, onReach])
   return (
-    <li ref={ref} className="relative pl-16 md:pl-24">
-      <span aria-hidden="true" className={`absolute left-0 top-0 grid size-12 place-items-center rounded-full border text-sm font-extrabold tabular-nums transition-colors duration-300 md:size-14 md:text-base ${reached ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-muted'}`}>{String(n).padStart(2, '0')}</span>
+    <li ref={ref} className="relative border-t border-line py-10 md:py-14">
+      {/* линия над активным этапом проявляется по scaleX */}
+      <span aria-hidden="true" className={`absolute -top-px left-0 h-px w-full origin-left bg-accent transition-transform duration-500 motion-reduce:transition-none ${on ? 'scale-x-100' : 'scale-x-0'}`} />
       <Reveal>
-        <h3 className="text-2xl font-extrabold md:text-3xl">{title}</h3>
-        <p className="mt-2 max-w-xl text-muted">{text}</p>
+        <span className="text-sm font-extrabold tabular-nums text-accent-text lg:hidden">{pad(i)}</span>
+        <h3 className={`mt-2 text-balance text-3xl font-extrabold transition-colors duration-300 motion-reduce:transition-none md:text-5xl lg:mt-0 ${on ? 'text-accent-text' : 'text-fg'}`}>{title}</h3>
+        <p className="mt-4 max-w-xl text-pretty text-lg text-muted">{text}</p>
       </Reveal>
     </li>
   )
 }
 
-/** Вертикальная последовательность этапов; линия прогресса растёт с прокруткой (scaleY). */
+/** Слева закреплён крупный контурный номер текущего этапа, справа список этапов. Номер меняется по прокрутке (opacity и transform). На телефоне номер стоит над заголовком этапа. */
 export function Workflow() {
-  const ref = useRef<HTMLOListElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 70%', 'end 60%'] })
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 })
+  const [active, setActive] = useState(0)
   return (
     <Section id="workflow" title="от идеи до работающего решения" className="bg-surface/40">
-      <div className="relative">
-        <span aria-hidden="true" className="absolute bottom-0 left-6 top-0 w-px bg-line md:left-7" />
-        <m.span aria-hidden="true" style={{ scaleY }} className="absolute bottom-0 left-6 top-0 w-px origin-top bg-accent md:left-7" />
-        <ol ref={ref} className="relative grid gap-12 md:gap-16">
-          {steps.map((s, i) => <Step key={s.title} n={i + 1} {...s} />)}
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <div className="hidden lg:block">
+          <div className="sticky top-32">
+            <div aria-hidden="true" className="relative h-[clamp(9rem,15vw,14rem)] overflow-hidden">
+              <AnimatePresence mode="wait" initial={false}>
+                <m.span key={active} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -32 }} transition={{ duration: 0.2 }}
+                  className="absolute inset-0 text-[clamp(9rem,15vw,14rem)] font-extrabold leading-none tabular-nums text-transparent [-webkit-text-stroke:2px_var(--accent-text)]">{pad(active)}</m.span>
+              </AnimatePresence>
+            </div>
+            <p className="mt-6 text-sm font-bold tabular-nums text-muted">этап {active + 1} из {steps.length}</p>
+            <div aria-hidden="true" className="mt-3 flex gap-1">
+              {steps.map((s, i) => <span key={s.title} className={`h-1 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none ${i <= active ? 'bg-accent' : 'bg-line'}`} />)}
+            </div>
+          </div>
+        </div>
+        <ol className="border-b border-line">
+          {steps.map((s, i) => <Step key={s.title} i={i} title={s.title} text={s.text} on={i === active} onReach={setActive} />)}
         </ol>
       </div>
     </Section>
