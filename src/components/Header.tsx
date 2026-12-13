@@ -42,7 +42,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button to="/#contact" className="hidden h-10 whitespace-nowrap md:inline-flex">обсудить проект</Button>
+          <Button to="/#contact" className="h-10 whitespace-nowrap max-md:hidden">обсудить проект</Button>
           <button type="button" className="grid size-10 place-items-center rounded-md border border-line lg:hidden" aria-label={open ? 'закрыть меню' : 'открыть меню'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
