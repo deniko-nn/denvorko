@@ -10,7 +10,8 @@ import type { Project } from '../content/projects'
 /** Страница проекта: вступление, скриншот и история по главам. Без story страницы нет (см. main.tsx), поэтому здесь story всегда есть. */
 export function ProjectPage({ project: p }: { project: Project }) {
   const story = p.story!
-  const next = projects.filter((x) => x.story && x.slug !== p.slug)[0]
+  const list = projects.filter((x) => x.story)
+  const next = list[(list.findIndex((x) => x.slug === p.slug) + 1) % list.length] // по кругу: после последнего снова первый
   return (
     <>
       <Seo title={`${p.name}: ${p.category}. как я делал проект — denvorko`} description={story.lead.slice(0, 180)} path={`/projects/${p.slug}/`} />
@@ -39,7 +40,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
           <Button to={p.url} target="_blank" rel="noopener noreferrer" variant="ghost">открыть сайт<ArrowUpRight size={18} aria-hidden="true" /></Button>
           <Button to="/#contact">обсудить ваш проект</Button>
         </Reveal>
-        {next && <Reveal className="mt-12 border-t border-line pt-8"><Link to={`/projects/${next.slug}/`} className="group inline-flex items-center gap-2 text-xl font-extrabold">дальше: {next.name}<ArrowUpRight size={20} aria-hidden="true" className="text-accent-text transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link></Reveal>}
+        {next.slug !== p.slug && <Reveal className="mt-12 border-t border-line pt-8"><Link to={`/projects/${next.slug}/`} className="group inline-flex items-center gap-2 text-xl font-extrabold">дальше: {next.name}<ArrowUpRight size={20} aria-hidden="true" className="text-accent-text transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link></Reveal>}
       </article>
     </>
   )
