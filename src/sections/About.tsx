@@ -1,23 +1,44 @@
+import { useEffect, useState } from 'react'
 import { Check } from 'lucide-react'
 import site from '../../site.config.json'
 import { aboutPoints } from '../content/text'
+import { Cubes } from '../components/Cubes'
 import { Logo, Section } from '../components/ui'
 import { Item, Reveal, Stagger } from '../lib/motion'
 
+/** Цвета кубиков берём из CSS-переменных темы и обновляем при её переключении (WebGL не понимает var()). */
+function useThemeColors() {
+  const [c, setC] = useState({ face: '#171b24', edge: '#9aa3b5', accent: '#c5f36b' })
+  useEffect(() => {
+    const read = () => {
+      const cs = getComputedStyle(document.documentElement)
+      const v = (n: string, d: string) => cs.getPropertyValue(n).trim() || d
+      setC({ face: v('--surface', '#171b24'), edge: v('--muted', '#9aa3b5'), accent: v('--accent', '#c5f36b') })
+    }
+    read()
+    const mo = new MutationObserver(read)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => mo.disconnect()
+  }, [])
+  return c
+}
+
 export function About() {
+  const colors = useThemeColors()
   return (
     <Section id="about" title="технологии должны решать задачи бизнеса">
       <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
-          <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-lg border border-line bg-surface">
-            {site.photo ? (
+          {site.photo ? (
+            <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-lg border border-line bg-surface">
               <img src={`${import.meta.env.BASE_URL}${site.photo}`} alt="Дэн, digital-специалист" width={800} height={1000} loading="lazy" decoding="async" className="size-full object-cover" />
-            ) : (
-              <div className="grid size-full place-items-center [background:radial-gradient(circle_at_30%_20%,var(--surface-2),transparent_70%)]">
-                <Logo className="size-1/3 text-fg" />
-              </div>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-lg border border-line bg-surface">
+              <Cubes gridSize={10} gap={0.3} radius={3} maxAngle={45} edgeStyle="dotted" faceColor={colors.face} edgeColor={colors.edge} rippleColor={colors.accent} />
+              <Logo className="pointer-events-none absolute left-1/2 top-1/2 size-[30%] -translate-x-1/2 -translate-y-1/2 text-fg" />
+            </div>
+          )}
         </Reveal>
         <div>
           <Reveal>
