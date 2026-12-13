@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 
 const FONT = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace'
 
-/** Ночное небо и луг из ascii-символов (луна, звёзды, цветы). Рисуется один раз на canvas и перерисовывается при смене размера, без анимации. */
 export function AsciiNight({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
@@ -25,9 +24,7 @@ export function AsciiNight({ className = '' }: { className?: string }) {
         if (x >= 0 && x < cols && y >= 0 && y < rows) grid[y * cols + x] = { c, col }
       }
       const horizon = Math.round(rows * 0.6)
-      // звёзды
       for (let y = 0; y < horizon; y++) for (let x = 0; x < cols; x++) if (rnd() < 0.012) put(x, y, pick('.*x,:'), 'rgba(160,175,205,0.55)')
-      // луна: диск из плотных символов, по краю символы легче
       const narrow = w < 640
       const mx = Math.round(cols * (narrow ? 0.8 : 0.82)), my = Math.round(rows * (narrow ? 0.07 : 0.2)), mr = Math.max(4, Math.round(rows * (narrow ? 0.05 : 0.12)))
       for (let y = -mr - 2; y <= mr + 2; y++) for (let x = -mr * 2 - 4; x <= mr * 2 + 4; x++) {
@@ -35,7 +32,6 @@ export function AsciiNight({ className = '' }: { className?: string }) {
         if (d < 1) put(mx + x, my + y, d < 0.82 ? (rnd() < 0.1 ? 'x' : '@') : pick('xo;:'), 'rgba(235,228,200,0.9)')
         else if (d < 1.25 && rnd() < 0.22) put(mx + x, my + y, pick(':.;'), 'rgba(235,228,200,0.28)')
       }
-      // луг: цветы, чем ниже, тем крупнее и ярче; стебли тянутся до низа
       const flowers: { x: number; y: number; r: number; hero: boolean }[] = []
       for (let i = 0; i < Math.round(cols / 7); i++) {
         const t = Math.pow(rnd(), 0.8)
@@ -52,7 +48,6 @@ export function AsciiNight({ className = '' }: { className?: string }) {
           if (d < 1 && !(f.hero && d < 0.28 && rnd() < 0.8)) put(f.x + x, f.y + y, d < 0.8 ? pick('@@@Y[]&') : pick('?|(*'), col)
         }
       }
-      // трава
       for (let y = horizon; y < rows; y++) for (let x = 0; x < cols; x++) if (!grid[y * cols + x] && rnd() < 0.025) put(x, y, pick("|'`/"), 'rgba(90,130,110,0.3)')
       ctx.clearRect(0, 0, w, h)
       ctx.font = `${cw * 1.5}px ${FONT}`
@@ -69,5 +64,5 @@ export function AsciiNight({ className = '' }: { className?: string }) {
     ro.observe(canvas)
     return () => ro.disconnect()
   }, [])
-  return <canvas ref={ref} aria-hidden="true" className={`block size-full ${className}`} />
+  return <canvas ref={ref} aria-hidden="true" className={`ascii-night ${className}`.trim()} />
 }

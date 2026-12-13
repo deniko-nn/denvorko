@@ -3,7 +3,6 @@ import type { LucideIcon } from 'lucide-react'
 
 export type Service = { id: string; name: string; text: string; items: string[]; icon: LucideIcon; wide?: boolean }
 
-// Тексты услуг. Меняйте здесь: карточки на сайте и варианты в форме заявки берутся из этого списка.
 export const services: Service[] = [
   { id: 'web', name: 'разработка сайтов', icon: Code, wide: true,
     text: 'сайты, которые объясняют предложение, вызывают доверие и собирают заявки. от одной страницы до каталога.',

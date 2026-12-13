@@ -1,0 +1,67 @@
+.footer {
+  @apply relative isolate overflow-hidden bg-[#05080f] text-[#f3f5f9];
+}
+
+.footer__scene {
+  @apply absolute inset-0 -z-10;
+}
+
+.footer__fade {
+  @apply absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-[#05080f] to-transparent;
+}
+
+.footer__inner {
+  @apply flex min-h-[min(100svh,880px)] flex-col pt-20 md:pt-28;
+}
+
+.footer__title {
+  @apply text-[clamp(2.5rem,8vw,6.5rem)] font-extrabold leading-[0.95] tracking-tight;
+}
+
+.footer__title-muted {
+  @apply text-[#9aa3b5];
+}
+
+.footer__lead {
+  @apply mt-6 max-w-md text-lg text-[#9aa3b5];
+}
+
+.footer__actions {
+  @apply mt-8 flex flex-wrap items-center gap-x-8 gap-y-3;
+}
+
+.footer__contact {
+  @apply text-xl font-semibold text-[#f3f5f9] transition-colors duration-150 hover:text-[#c5f36b];
+}
+
+.footer__bar {
+  @apply mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 text-sm text-[#9aa3b5];
+}
+
+.footer__brand {
+  @apply flex items-center gap-2 font-extrabold text-[#f3f5f9];
+}
+
+.footer__logo {
+  @apply size-6;
+}
+
+.footer__menu {
+  @apply flex flex-wrap gap-x-5;
+}
+
+.footer__menu-link {
+  @apply inline-block py-1 transition-colors duration-150 hover:text-[#f3f5f9];
+}
+
+.footer__legal {
+  @apply flex gap-5;
+}
+
+.footer__legal-link {
+  @apply transition-colors duration-150 hover:text-[#f3f5f9];
+}
+
+.ascii-night {
+  @apply block size-full;
+}

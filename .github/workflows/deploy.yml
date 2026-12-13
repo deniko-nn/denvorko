@@ -24,10 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # отчёт об уязвимостях в рабочих зависимостях (high и выше): смотрите его в журнале запуска
       - run: npm audit --omit=dev --audit-level=high
-        continue-on-error: true # отчёт остаётся, но выкладку не блокирует (замечания react-router не затрагивают статический сайт)
-      # Свой домен (файл public/CNAME) — сайт в корне, иначе в подпапке /имя-репозитория/
+        continue-on-error: true
       - name: Определить базовый путь
         run: |
           if [ -f public/CNAME ]; then echo "VITE_BASE=/" >> "$GITHUB_ENV"; else echo "VITE_BASE=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"; fi

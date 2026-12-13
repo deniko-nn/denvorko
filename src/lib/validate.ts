@@ -1,6 +1,5 @@
 export type Errors = Partial<Record<'name' | 'contact' | 'message', string>>
 
-/** Проверка полей заявки: имя, контакт (почта, @ник или телефон от 7 цифр) и описание задачи. */
 export function validate(v: { name: string; contact: string; message: string }): Errors {
   const e: Errors = {}
   if (v.name.trim().length < 2) e.name = 'укажите имя'

@@ -1,7 +1,6 @@
 import { Head } from 'vite-react-ssg'
 import site from '../../site.config.json'
 
-/** Заголовок, описание, канонический адрес и превью для соцсетей. path — адрес страницы от корня сайта, со слешем на конце. */
 export function Seo({ title, description, path, noindex }: { title: string; description: string; path: string; noindex?: boolean }) {
   const url = site.url + path
   return (

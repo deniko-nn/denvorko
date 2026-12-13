@@ -28,13 +28,12 @@ const routes: RouteRecord[] = [
   },
 ]
 
-// если после новой публикации браузер держит старую страницу и не находит обновлённый кусок кода, один раз перезагружаем её
 if (typeof window !== 'undefined') {
   window.addEventListener('vite:preloadError', () => {
     try {
       if (sessionStorage.getItem('reloaded-after-update')) return
       sessionStorage.setItem('reloaded-after-update', '1')
-    } catch { /* без хранилища просто перезагрузим */ }
+    } catch {}
     window.location.reload()
   })
 }

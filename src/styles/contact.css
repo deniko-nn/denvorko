@@ -1,0 +1,79 @@
+.contact {
+  @apply grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16;
+}
+
+.contact__direct {
+  @apply flex flex-col items-start gap-3;
+}
+
+.contact__email {
+  @apply mt-4 inline-flex items-center gap-2 py-2 text-lg font-bold;
+}
+
+.contact__email-icon {
+  @apply text-accent-text;
+}
+
+.form {
+  @apply grid gap-5 rounded-lg border border-line bg-surface p-6 md:p-8;
+}
+
+.form__trap {
+  @apply absolute -left-[9999px];
+}
+
+.form__row {
+  @apply grid gap-2;
+}
+
+.form__label {
+  @apply text-sm font-bold;
+}
+
+.form__legend {
+  @apply mb-2 text-sm font-bold;
+}
+
+.form__field {
+  @apply w-full rounded-md border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-muted/70 transition-colors duration-150 focus-visible:border-accent-text focus-visible:outline-none aria-[invalid=true]:border-red-500;
+}
+
+.form__field--area {
+  @apply resize-y;
+}
+
+.form__error {
+  @apply text-sm text-red-500;
+}
+
+.form__services {
+  @apply flex flex-wrap gap-2;
+}
+
+.form__chip {
+  @apply cursor-pointer rounded-md border border-line px-4 py-2 text-sm transition-colors duration-150 hover:bg-surface-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-text;
+}
+
+.form__chip.is-selected {
+  @apply border-accent bg-accent font-bold text-accent-ink;
+}
+
+.form__chip-input {
+  @apply sr-only;
+}
+
+.form__submit {
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-6 text-[15px] font-bold text-accent-ink transition duration-150 hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.form__spinner {
+  @apply animate-spin motion-reduce:animate-none;
+}
+
+.form__success {
+  @apply rounded-md bg-accent/15 p-4 text-accent-text;
+}
+
+.form__failure {
+  @apply rounded-md bg-red-500/10 p-4 text-red-500;
+}

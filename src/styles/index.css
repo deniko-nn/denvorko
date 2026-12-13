@@ -1,7 +1,18 @@
 @import "tailwindcss";
+@import "./layout.css";
+@import "./header.css";
+@import "./footer.css";
 @import "./not-found.css";
+@import "./canvas.css";
+@import "./hero.css";
+@import "./services.css";
+@import "./about.css";
+@import "./advantages.css";
+@import "./workflow.css";
+@import "./faq.css";
+@import "./contact.css";
+@import "./pages.css";
 
-/* Цветовая система 60/30/10 целиком на CSS-переменных: тема меняется атрибутом data-theme на <html> */
 :root,
 :root[data-theme="dark"] {
   --bg: #0b0d12;
@@ -24,7 +35,7 @@
   --line: rgb(23 25 31 / 0.12);
   --accent: #c5f36b;
   --accent-ink: #17191f;
-  --accent-text: #3f6b00; /* лайм на белом нечитаем, для текста и ссылок берём тёмный оттенок */
+  --accent-text: #3f6b00;
   color-scheme: light;
 }
 
@@ -49,12 +60,10 @@ h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 
-/* плавная смена темы: класс вешается на 300 мс только в момент переключения */
 html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease !important;
 }
 
-/* фон хиро: два мягких пятна дрейфуют только через transform */
 @keyframes drift { to { transform: translate3d(48px, 32px, 0); } }
 @keyframes float { 50% { transform: translate3d(0, -10px, 0); } }
 @keyframes spin-slow { to { transform: rotate(360deg); } }

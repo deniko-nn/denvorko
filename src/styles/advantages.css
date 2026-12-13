@@ -1,0 +1,31 @@
+.advantages {
+  @apply grid gap-4 md:grid-cols-2 lg:grid-cols-6;
+}
+
+.advantages__item {
+  @apply lg:col-span-2;
+}
+
+.advantages__item--wide {
+  @apply lg:col-span-3;
+}
+
+.advantage {
+  @apply h-full rounded-lg border border-line bg-surface p-6 md:p-8;
+}
+
+.advantage__icon {
+  @apply text-accent-text;
+}
+
+.advantage__title {
+  @apply mt-6 text-xl font-extrabold leading-snug;
+}
+
+.advantage__text {
+  @apply mt-3 text-muted;
+}
+
+.advantage__line {
+  @apply mt-8 h-px w-12 bg-accent;
+}

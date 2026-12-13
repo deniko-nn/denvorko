@@ -1,0 +1,35 @@
+.about {
+  @apply grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16;
+}
+
+.about__photo {
+  @apply relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-lg border border-line bg-surface;
+}
+
+.about__photo-img {
+  @apply size-full object-cover;
+}
+
+.about__cubes {
+  @apply relative aspect-square w-full max-w-md overflow-hidden rounded-lg border border-line bg-surface;
+}
+
+.about__logo {
+  @apply absolute left-1/2 top-1/2 size-[30%] -translate-x-1/2 -translate-y-1/2 text-fg;
+}
+
+.about__lead {
+  @apply max-w-2xl text-lg text-muted md:text-xl;
+}
+
+.about__points {
+  @apply mt-8 grid gap-3 sm:grid-cols-2;
+}
+
+.about__point {
+  @apply flex h-full items-start gap-3 rounded-lg border border-line bg-surface p-4;
+}
+
+.about__point-icon {
+  @apply mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent text-accent-ink;
+}

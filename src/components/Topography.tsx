@@ -1,5 +1,4 @@
 // @ts-nocheck
-// shortcut: компонент взят как есть и не типизирован (тысяча строк WebGL), правила проверки типов для него отключены. Если будем его менять, сначала типизировать.
 import { useEffect, useRef, useState } from 'react'
 
 const FOV = 0.32;
@@ -1567,8 +1566,8 @@ export const Topography = ({
   });
 
   return (
-    <div ref={containerRef} className={`relative size-full overflow-hidden ${className}`.trim()} style={style}>
-      <canvas ref={canvasRef} className="block size-full" aria-hidden="true" />
+    <div ref={containerRef} className={`topography ${className}`.trim()} style={style}>
+      <canvas ref={canvasRef} className="topography__canvas" aria-hidden="true" />
     </div>
   );
 };

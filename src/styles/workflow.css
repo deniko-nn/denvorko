@@ -1,0 +1,75 @@
+.workflow {
+  @apply grid grid-cols-[5.5rem_minmax(0,1fr)] gap-5 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20;
+}
+
+.workflow__sticky {
+  @apply sticky top-24 lg:top-32;
+}
+
+.workflow__numbers {
+  @apply relative h-[4.5rem] md:h-28 lg:h-[clamp(9rem,15vw,14rem)];
+}
+
+.workflow__number {
+  @apply absolute inset-0 text-[4.5rem] font-extrabold leading-none tabular-nums text-accent-text transition duration-300 ease-out motion-reduce:transition-none md:text-[7rem] lg:text-[clamp(9rem,15vw,14rem)];
+}
+
+.workflow__number.is-current {
+  @apply translate-y-0 opacity-100;
+}
+
+.workflow__number.is-past {
+  @apply -translate-y-8 opacity-0;
+}
+
+.workflow__number.is-upcoming {
+  @apply translate-y-8 opacity-0;
+}
+
+.workflow__counter {
+  @apply mt-4 text-xs font-bold tabular-nums text-muted md:text-sm lg:mt-6;
+}
+
+.workflow__bar {
+  @apply mt-2 flex gap-0.5 lg:mt-3 lg:gap-1;
+}
+
+.workflow__segment {
+  @apply h-1 flex-1 rounded-full bg-line transition-colors duration-300 motion-reduce:transition-none;
+}
+
+.workflow__segment.is-done {
+  @apply bg-accent;
+}
+
+.workflow__steps {
+  @apply border-b border-line;
+}
+
+.workflow__step {
+  @apply relative flex min-h-[45svh] items-center border-t border-line py-10 md:py-14 lg:min-h-[60svh];
+}
+
+.workflow__step-line {
+  @apply absolute -top-px left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-500 motion-reduce:transition-none;
+}
+
+.workflow__step.is-current .workflow__step-line {
+  @apply scale-x-100;
+}
+
+.workflow__step-body {
+  @apply min-w-0;
+}
+
+.workflow__step-title {
+  @apply text-balance text-xl font-extrabold text-fg transition-colors duration-300 motion-reduce:transition-none min-[400px]:text-2xl sm:text-3xl md:text-5xl;
+}
+
+.workflow__step.is-current .workflow__step-title {
+  @apply text-accent-text;
+}
+
+.workflow__step-text {
+  @apply mt-4 max-w-xl text-pretty text-lg text-muted;
+}

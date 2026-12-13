@@ -1,4 +1,3 @@
-// Основа: компонент Cubes по мотивам работы Can Tastemel (лендинг lambda.ai), cantastemel.com. Портирован в TypeScript, стили заменены на Tailwind.
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react'
 
 const VERTEX = `#version 300 es
@@ -74,7 +73,6 @@ void main() {
   vec3 face = mix(uFace, uEdge, side * mix(0.12, 0.42, toward) * uShading);
   face = mix(face, uRipple, vFlash * 0.22);
   vec3 edge = mix(uEdge, uRipple, vFlash);
-  // «Горящие» кубики (буква): сплошная заливка, боковые грани темнее; vLit > 1.5 красит в цвет ряби (акцент).
   float lk = min(vLit, 1.0);
   vec3 lit = (vLit > 1.5 ? uRipple : uLit) * (1.0 - side * (0.5 - 0.25 * toward));
   face = mix(face, lit, lk);
@@ -216,16 +214,15 @@ type Props = {
   autoAnimate?: boolean
   rippleOnClick?: boolean
   rippleColor?: string
-  litColor?: string // цвет кубиков из pattern
-  pattern?: string[] // по строке на ряд сетки: '#' горит litColor, '*' горит цветом ряби, остальное пусто. Читается при создании сетки
-  fallback?: ReactNode // показывается, если WebGL2 недоступен
+  litColor?: string
+  pattern?: string[]
+  fallback?: ReactNode
   rippleSpeed?: number
   intro?: boolean
   paused?: boolean
   dpr?: number
 } & HTMLAttributes<HTMLDivElement>
 
-/** Сетка кубиков на WebGL2: наклоняются за курсором, рябь по клику. Без WebGL2 остаётся пустой контейнер. */
 export function Cubes({
   gridSize = 10, gap = 0.18, faceColor = '#120F17', edgeColor = '#ffffff', edgeWidth = 1, edgeStyle = 'solid', faceOpacity = 1,
   shading = 0.6, maxAngle = 45, radius = 3, speed = 1, bounce = 0.4, brush = 1, perspective = 0, autoAnimate = true,
@@ -634,8 +631,8 @@ export function Cubes({
   })
 
   return (
-    <div ref={containerRef} className={`relative size-full touch-pan-y overflow-hidden ${className}`} {...rest}>
-      <canvas ref={canvasRef} className="absolute inset-0 block size-full" aria-hidden="true" />
+    <div ref={containerRef} className={`cubes ${className}`.trim()} {...rest}>
+      <canvas ref={canvasRef} className="cubes__canvas" aria-hidden="true" />
       {failed && fallback}
     </div>
   )

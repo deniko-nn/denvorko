@@ -1,6 +1,6 @@
 export type Landing = {
-  slug: string // адрес страницы: /slug/
-  service: string // id из services.ts, он же выбранное направление в форме
+  slug: string
+  service: string
   title: string
   description: string
   h1: string
@@ -11,7 +11,6 @@ export type Landing = {
   faq: { q: string; a: string }[]
 }
 
-// Тексты посадочных страниц под рекламу и seo. Цены, сроки и гарантии сюда не вписываем, пока они не согласованы.
 export const landings: Landing[] = [
   {
     slug: 'sozdanie-sajtov', service: 'web',

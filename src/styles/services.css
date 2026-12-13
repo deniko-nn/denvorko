@@ -1,0 +1,86 @@
+.services {
+  @apply grid gap-4 lg:grid-cols-6;
+}
+
+.services__item {
+  @apply lg:col-span-2;
+}
+
+.services__item--wide {
+  @apply lg:col-span-4;
+}
+
+.service-card {
+  @apply relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface p-6 transition duration-200 hover:-translate-y-1 hover:border-accent-text/60 motion-reduce:transform-none md:p-8;
+}
+
+.service-card__pattern {
+  @apply pointer-events-none absolute inset-0;
+  mask-image: linear-gradient(to bottom left, black, transparent 65%);
+}
+
+.service-card__pattern--1 {
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 28px);
+}
+
+.service-card__pattern--2 {
+  background: radial-gradient(circle, var(--line) 1.5px, transparent 1.5px) 0 0 / 16px 16px;
+}
+
+.service-card__pattern--3 {
+  background: repeating-radial-gradient(circle at 100% 100%, var(--line) 0 1px, transparent 1px 22px);
+}
+
+.service-card__pattern--4 {
+  background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 14px);
+}
+
+.service-card__pattern--5 {
+  background: repeating-conic-gradient(from 0deg at 100% 0, var(--line) 0 1deg, transparent 1deg 9deg);
+}
+
+.service-card__body {
+  @apply relative flex flex-1 flex-col;
+}
+
+.service-card__icon {
+  @apply grid size-12 place-items-center rounded-lg bg-surface-2 text-accent-text transition duration-200;
+}
+
+.service-card__title {
+  @apply mt-6 text-2xl font-extrabold leading-tight;
+}
+
+.service-card__text {
+  @apply mt-3 max-w-md text-muted;
+}
+
+.service-card__tags {
+  @apply mt-6 flex flex-wrap gap-2;
+}
+
+.service-card__tag {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-sm;
+}
+
+.service-card__tag-icon {
+  @apply text-accent-text;
+}
+
+.service-card__more {
+  @apply mt-8 inline-flex w-fit items-center gap-1.5 pt-2 font-bold text-accent-text;
+}
+
+.service-card__arrow {
+  @apply transition-transform duration-150;
+}
+
+@media (hover: hover) {
+  .service-card:hover .service-card__icon {
+    @apply bg-accent text-accent-ink;
+  }
+
+  .service-card:hover .service-card__arrow {
+    @apply translate-x-0.5 -translate-y-0.5;
+  }
+}

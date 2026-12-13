@@ -5,14 +5,14 @@ import { Item, Stagger } from '../lib/motion'
 export function Advantages() {
   return (
     <Section id="advantages" title="почему комплексный подход эффективнее">
-      <Stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+      <Stagger className="advantages">
         {advantages.map((a, i) => (
-          <Item key={a.title} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
-            <div className="h-full rounded-lg border border-line bg-surface p-6 md:p-8">
-              <a.icon size={28} className="text-accent-text" aria-hidden="true" />
-              <h3 className="mt-6 text-xl font-extrabold leading-snug">{a.title}</h3>
-              <p className="mt-3 text-muted">{a.text}</p>
-              <div aria-hidden="true" className="mt-8 h-px w-12 bg-accent" />
+          <Item key={a.title} className={i < 2 ? 'advantages__item advantages__item--wide' : 'advantages__item'}>
+            <div className="advantage">
+              <a.icon size={28} className="advantage__icon" aria-hidden="true" />
+              <h3 className="advantage__title">{a.title}</h3>
+              <p className="advantage__text">{a.text}</p>
+              <div aria-hidden="true" className="advantage__line" />
             </div>
           </Item>
         ))}

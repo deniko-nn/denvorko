@@ -1,0 +1,15 @@
+.cubes {
+  @apply relative size-full touch-pan-y overflow-hidden;
+}
+
+.cubes__canvas {
+  @apply absolute inset-0 block size-full;
+}
+
+.topography {
+  @apply relative size-full overflow-hidden;
+}
+
+.topography__canvas {
+  @apply block size-full;
+}

@@ -10,7 +10,7 @@ import { Faq } from '../sections/Faq'
 import { Contact } from '../sections/Contact'
 
 export function Home() {
-  const [service, setService] = useState('') // «подробнее» в карточке услуги выбирает направление в форме
+  const [service, setService] = useState('')
   return (
     <>
       <Seo title="denvorko — digital-специалист: сайты, интеграции, реклама, seo" description="создаю digital-решения для бизнеса: разработка сайтов, интеграции и автоматизация, контекстная реклама, seo и техническое сопровождение." path="/" />

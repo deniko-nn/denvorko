@@ -1,0 +1,19 @@
+.faq {
+  @apply max-w-3xl divide-y divide-line border-y border-line;
+}
+
+.faq__question {
+  @apply flex min-h-16 w-full items-center justify-between gap-4 py-4 text-left text-lg font-bold;
+}
+
+.faq__chevron {
+  @apply shrink-0 text-accent-text transition-transform duration-200;
+}
+
+.faq__chevron.is-open {
+  @apply rotate-180;
+}
+
+.faq__answer {
+  @apply pb-6 text-muted;
+}

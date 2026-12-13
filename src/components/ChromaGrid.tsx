@@ -9,10 +9,10 @@ type Props = {
   columns?: number
   minCardWidth?: number
   gap?: number
-  radius?: number // радиус прожектора, px
-  softness?: number // 0..1, мягкость края
-  damping?: number // инерция прожектора, с
-  fadeOut?: number // затухание после ухода курсора, с
+  radius?: number
+  softness?: number
+  damping?: number
+  fadeOut?: number
   grayscale?: number
   dim?: number
   glow?: number
@@ -23,7 +23,6 @@ type Props = {
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
 
-// Плавный спад маски: 13 стопов вместо резкого края.
 const falloffStops = (softness: number) => {
   const core = clamp(1 - softness, 0, 0.95)
   const stops: string[] = []
@@ -36,7 +35,6 @@ const falloffStops = (softness: number) => {
   return stops.join(', ')
 }
 
-/** Сетка карточек: чёрно-белые, цвет проявляется под курсором (радиус `radius`). Только маски и opacity, анимация идёт, пока курсор двигается. */
 export function ChromaGrid({
   items, columns = 3, minCardWidth = 180, gap = 16, radius = 260, softness = 0.6, damping = 0.45, fadeOut = 0.6,
   grayscale = 1, dim = 0.12, glow = 0.5, borderGlow = 1, aspectRatio = '8 / 5', cardRadius = 8,
@@ -54,7 +52,6 @@ export function ChromaGrid({
     let raf = 0
     let last = 0
 
-    // Смещение каждой карточки относительно сетки: маска у каждой своя, прожектор общий.
     const place = () => {
       const box = root.getBoundingClientRect()
       root.querySelectorAll<HTMLElement>('[data-chroma-area]').forEach((node) => {

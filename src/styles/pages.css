@@ -1,0 +1,157 @@
+.landing-hero {
+  @apply pb-20 pt-32 md:pb-28 md:pt-40;
+}
+
+.landing-hero__eyebrow {
+  @apply text-sm font-bold text-accent-text;
+}
+
+.landing-hero__title {
+  @apply mt-4 max-w-4xl text-[clamp(2.25rem,7vw,5rem)] font-extrabold leading-[1.02] tracking-tight;
+}
+
+.landing-hero__lead {
+  @apply mt-6 max-w-2xl text-lg text-muted md:text-xl;
+}
+
+.landing-hero__action {
+  @apply mt-8;
+}
+
+.landing__cards {
+  @apply grid gap-4 md:grid-cols-2 lg:grid-cols-3;
+}
+
+.landing__card {
+  @apply h-full rounded-lg border border-line bg-surface p-6;
+}
+
+.landing__card-title {
+  @apply text-xl font-extrabold;
+}
+
+.landing__card-text {
+  @apply mt-2 text-muted;
+}
+
+.landing__audience {
+  @apply grid max-w-3xl gap-4;
+}
+
+.landing__audience-item {
+  @apply flex items-start gap-3 text-lg;
+}
+
+.landing__audience-icon {
+  @apply mt-0.5 shrink-0 text-accent-text;
+}
+
+.landing__steps {
+  @apply grid gap-4 md:grid-cols-2 lg:grid-cols-4;
+}
+
+.landing__step-number {
+  @apply text-sm font-extrabold tabular-nums text-accent-text;
+}
+
+.landing__step-title {
+  @apply mt-3 text-xl font-extrabold;
+}
+
+.landing__more {
+  @apply pb-20;
+}
+
+.landing__more-title {
+  @apply text-sm font-bold text-muted;
+}
+
+.landing__more-list {
+  @apply mt-3 flex flex-wrap gap-x-6 gap-y-2;
+}
+
+.landing__more-link {
+  @apply inline-block py-1 text-lg font-bold text-accent-text;
+}
+
+.privacy {
+  @apply py-32;
+}
+
+.privacy__title {
+  @apply text-[clamp(1.5rem,7vw,2.25rem)] font-extrabold md:text-6xl;
+}
+
+.privacy__body {
+  @apply mt-10 grid gap-6 text-muted;
+}
+
+.privacy__link {
+  @apply font-bold text-accent-text;
+}
+
+.project {
+  @apply pb-20 pt-28 md:pt-36;
+}
+
+.project__back {
+  @apply inline-flex items-center gap-2 py-2 text-sm font-bold text-muted transition-colors duration-150 hover:text-fg;
+}
+
+.project__meta {
+  @apply mt-6 text-sm font-bold text-accent-text;
+}
+
+.project__title {
+  @apply mt-3 text-[clamp(2.25rem,7vw,5.5rem)] font-extrabold leading-[1.02] tracking-tight;
+}
+
+.project__lead {
+  @apply mt-6 max-w-3xl text-xl leading-relaxed text-muted md:text-2xl;
+}
+
+.project__shot {
+  @apply mt-12 overflow-hidden rounded-lg border border-line bg-surface;
+}
+
+.project__shot-img {
+  @apply block w-full;
+}
+
+.project__chapters {
+  @apply mt-16 divide-y divide-line border-y border-line md:mt-24;
+}
+
+.project__chapter {
+  @apply grid gap-4 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16;
+}
+
+.project__chapter-title {
+  @apply text-2xl font-extrabold md:text-3xl;
+}
+
+.project__chapter-text {
+  @apply grid max-w-3xl gap-4 text-lg leading-relaxed text-fg/90 md:text-xl;
+}
+
+.project__actions {
+  @apply mt-12 flex flex-wrap items-center gap-4;
+}
+
+.project__next {
+  @apply mt-12 border-t border-line pt-8;
+}
+
+.project__next-link {
+  @apply inline-flex items-center gap-2 text-xl font-extrabold;
+}
+
+.project__next-arrow {
+  @apply text-accent-text transition-transform duration-150;
+}
+
+@media (hover: hover) {
+  .project__next-link:hover .project__next-arrow {
+    @apply translate-x-0.5 -translate-y-0.5;
+  }
+}
