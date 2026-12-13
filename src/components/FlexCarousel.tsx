@@ -1247,7 +1247,7 @@ const FlexCarousel = ({
 
     const onWheel = (e: WheelEvent) => {
       const s = settingsRef.current;
-      if (!s || e.ctrlKey) return;
+      if (!s || e.ctrlKey || !s.captureWheel) return; // колесо и тачпад не трогаем: страница листается как обычно
       let dx = e.deltaX;
       let dy = e.deltaY;
       if (e.shiftKey && Math.abs(dx) < Math.abs(dy)) {
