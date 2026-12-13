@@ -21,9 +21,11 @@ export function Header() {
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const behind = document.querySelectorAll('main, footer') // фокус не должен уходить под открытое меню
     document.body.style.overflow = 'hidden'
+    behind.forEach((el) => el.setAttribute('inert', ''))
     addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = ''; removeEventListener('keydown', onKey) }
+    return () => { document.body.style.overflow = ''; behind.forEach((el) => el.removeAttribute('inert')); removeEventListener('keydown', onKey) }
   }, [open])
 
   return (

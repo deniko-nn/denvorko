@@ -21,7 +21,7 @@ export function Home() {
       <Workflow />
       <Advantages />
       <Faq />
-      <Contact service={service} />
+      <Contact service={service} onService={setService} />
     </>
   )
 }

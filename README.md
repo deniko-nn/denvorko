@@ -5,6 +5,7 @@
 ```bash
 npm install
 npm run dev      # разработка
+npm test         # проверка валидации формы
 npm run build    # сборка в dist/ + sitemap, robots, CSP и проверка ссылок
 ```
 

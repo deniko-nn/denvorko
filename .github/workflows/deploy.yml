@@ -31,6 +31,7 @@ jobs:
       - name: Определить базовый путь
         run: |
           if [ -f public/CNAME ]; then echo "VITE_BASE=/" >> "$GITHUB_ENV"; else echo "VITE_BASE=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"; fi
+      - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

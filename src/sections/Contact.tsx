@@ -1,49 +1,43 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Loader2, Mail, MessageCircle, Send } from 'lucide-react'
 import site from '../../site.config.json'
 import { services } from '../content/services'
 import { Button, Section } from '../components/ui'
 import { Reveal } from '../lib/motion'
 
-type Status = 'idle' | 'sending' | 'done' | 'error'
-type Errors = Partial<Record<'name' | 'contact' | 'message', string>>
+import { validate } from '../lib/validate'
+import type { Errors } from '../lib/validate'
+
+type Status = 'idle' | 'sending' | 'done' | 'error' | 'mail'
 
 const field = 'w-full rounded-md border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-muted/70 transition-colors duration-150 focus-visible:border-accent-text focus-visible:outline-none aria-[invalid=true]:border-red-500'
 
-function validate(v: { name: string; contact: string; message: string }): Errors {
-  const e: Errors = {}
-  if (v.name.trim().length < 2) e.name = 'укажите имя'
-  const c = v.contact.trim()
-  if (!(/^\S+@\S+\.\S+$/.test(c) || /^@\w{4,}$/.test(c) || c.replace(/\D/g, '').length >= 7)) e.contact = 'укажите почту, телефон или @ник в Telegram'
-  if (v.message.trim().length < 10) e.message = 'опишите задачу хотя бы в одном предложении'
-  return e
-}
-
 /** Заявка уходит на site.config.json → formEndpoint (JSON POST). Пока адрес не задан, открывается письмо с готовым текстом. */
-export function Contact({ service }: { service: string }) {
+export function Contact({ service, onService }: { service: string; onService: (id: string) => void }) {
   const [v, setV] = useState({ name: '', contact: '', message: '' })
-  const [svc, setSvc] = useState(service)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
   const nameRef = useRef<HTMLInputElement>(null)
-  useEffect(() => { if (service) setSvc(service) }, [service])
+  const trap = useRef<HTMLInputElement>(null) // ловушка для ботов: человек это поле не видит и не заполняет
 
-  const label = services.find((s) => s.id === svc)?.name ?? 'не выбрано'
+  const label = services.find((s) => s.id === service)?.name ?? 'не выбрано'
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { setV({ ...v, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }) }
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (trap.current?.value) { setStatus('done'); return } // бот: делаем вид, что приняли, ничего не отправляя
     const found = validate(v)
     setErrors(found)
     if (Object.keys(found).length) { (e.currentTarget.querySelector('[aria-invalid=true]') as HTMLElement | null)?.focus(); return }
     const body = { ...v, service: label, page: location.href }
     if (!site.formEndpoint) {
       location.href = `mailto:${site.email}?subject=${encodeURIComponent('заявка с сайта')}&body=${encodeURIComponent(`имя: ${v.name}\nконтакт: ${v.contact}\nнаправление: ${label}\n\n${v.message}`)}`
+      setStatus('mail') // без почтовой программы ничего не откроется, поэтому говорим об этом явно
       return
     }
     setStatus('sending')
     try {
-      const r = await fetch(site.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+      const r = await fetch(site.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) })
       if (!r.ok) throw new Error(String(r.status))
       setStatus('done')
       setV({ name: '', contact: '', message: '' })
@@ -65,6 +59,7 @@ export function Contact({ service }: { service: string }) {
         </Reveal>
         <Reveal>
           <form id="contact-form" onSubmit={submit} noValidate className="grid gap-5 rounded-lg border border-line bg-surface p-6 md:p-8">
+            <input ref={trap} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />
             <div className="grid gap-2">
               <label htmlFor="f-name" className="text-sm font-bold">имя</label>
               <input ref={nameRef} id="f-name" name="name" autoComplete="name" value={v.name} onChange={set('name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'e-name' : undefined} className={field} />
@@ -79,8 +74,8 @@ export function Contact({ service }: { service: string }) {
               <legend className="mb-2 text-sm font-bold">направление</legend>
               <div className="flex flex-wrap gap-2">
                 {services.map((s) => (
-                  <label key={s.id} className={`cursor-pointer rounded-md border px-4 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-text ${svc === s.id ? 'border-accent bg-accent font-bold text-accent-ink' : 'border-line hover:bg-surface-2'}`}>
-                    <input type="radio" name="service" value={s.id} checked={svc === s.id} onChange={() => setSvc(s.id)} className="sr-only" />{s.name}
+                  <label key={s.id} className={`cursor-pointer rounded-md border px-4 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-text ${service === s.id ? 'border-accent bg-accent font-bold text-accent-ink' : 'border-line hover:bg-surface-2'}`}>
+                    <input type="radio" name="service" value={s.id} checked={service === s.id} onChange={() => onService(s.id)} className="sr-only" />{s.name}
                   </label>
                 ))}
               </div>
@@ -95,6 +90,7 @@ export function Contact({ service }: { service: string }) {
             </button>
             <div role="status" aria-live="polite">
               {status === 'done' && <p className="rounded-md bg-accent/15 p-4 text-accent-text">заявка отправлена. отвечу в ближайшее время.</p>}
+              {status === 'mail' && <p className="rounded-md bg-surface-2 p-4">открылось письмо с вашей заявкой. если оно не открылось, напишите на <a className="font-bold text-accent-text" href={`mailto:${site.email}`}>{site.email}</a>.</p>}
               {status === 'error' && <p className="rounded-md bg-red-500/10 p-4 text-red-500">не удалось отправить. попробуйте ещё раз или напишите на {site.email}.</p>}
             </div>
           </form>

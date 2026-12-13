@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 import { Moon, Sun } from 'lucide-react'
 
@@ -7,7 +7,7 @@ type Theme = 'dark' | 'light'
 /** Переключатель темы: выбор хранится в localStorage, смена идёт плавно (класс theme-anim на 300 мс). */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>('dark')
-  useEffect(() => { setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark') }, [])
+  useLayoutEffect(() => { setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark') }, [])
 
   const toggle = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
