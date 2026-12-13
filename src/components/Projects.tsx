@@ -9,7 +9,7 @@ export function Projects() {
     <section id="projects" className="prj">
       <h2 className="svc__title">проекты</h2>
       <div className="prj__stage">
-        <FlexCarousel items={items} preset="liquid" intro="rise" cardHeight={0.5} gap={12} squeeze={0.2} focusOnClick={false} captions
+        <FlexCarousel items={items} preset="liquid" intro="rise" cardHeight={0.5} gap={12} squeeze={0.2} focusOnClick={false} captureWheel={false} captions
           onSelect={(i: number) => window.open(projects[i].url, '_blank', 'noopener')} />
       </div>
       <ul className="prj__links">
