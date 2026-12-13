@@ -3,7 +3,7 @@ import { m, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Check } from 'lucide-react'
 import { skills } from '../content/text'
 import { Button, wrap } from '../components/ui'
-import { ease } from '../lib/motion'
+import { ease, enter as fade } from '../lib/motion'
 
 /** Интерактивная 3D-композиция: слои и кольца наклоняются за курсором. Только transform, без тяжёлой графики. */
 function Art() {
@@ -46,7 +46,6 @@ function Art() {
 }
 
 export function Hero() {
-  const fade = (delay: number) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease, delay } })
   return (
     <section id="top" className="relative flex min-h-dvh items-center overflow-hidden pb-16 pt-28">
       <div aria-hidden="true" className="drift pointer-events-none absolute -left-40 top-10 size-[640px] rounded-full [background:radial-gradient(closest-side,var(--accent)_0%,transparent_100%)] opacity-[0.08]" />
