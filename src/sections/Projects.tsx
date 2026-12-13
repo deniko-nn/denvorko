@@ -12,6 +12,7 @@ const items = projects.map((p) => ({
   title: p.name,
   subtitle: `${p.category}, ${p.works.join(', ')}`,
   url: p.url,
+  to: p.story ? `/projects/${p.slug}/` : undefined, // есть история: ведём на страницу проекта, иначе на сайт клиента
 }))
 
 export function Projects() {

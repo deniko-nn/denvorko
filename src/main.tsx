@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { landings } from './content/landings'
+import { projects } from './content/projects'
 import '@fontsource/manrope/latin-500.css'
 import '@fontsource/manrope/cyrillic-500.css'
 import '@fontsource/manrope/latin-700.css'
@@ -20,6 +21,7 @@ const routes: RouteRecord[] = [
       { index: true, Component: Home },
       { path: 'privacy', lazy: () => import('./pages/Privacy').then((m) => ({ Component: m.Privacy })) },
       ...landings.map((page) => ({ path: page.slug, lazy: () => import('./pages/Landing').then((m) => ({ element: <m.Landing page={page} /> })) })),
+      ...projects.filter((p) => p.story).map((project) => ({ path: `projects/${project.slug}`, lazy: () => import('./pages/ProjectPage').then((m) => ({ element: <m.ProjectPage project={project} /> })) })),
       { path: '404', Component: NotFound },
       { path: '*', Component: NotFound },
     ],

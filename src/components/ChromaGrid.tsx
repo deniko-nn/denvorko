@@ -1,7 +1,8 @@
+import { Link } from 'react-router-dom'
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
 import '../styles/chroma.css'
 
-export type ChromaItem = { image: string; alt?: string; title: string; subtitle?: string; accent?: string; url?: string }
+export type ChromaItem = { image: string; alt?: string; title: string; subtitle?: string; accent?: string; url?: string; to?: string }
 
 type Props = {
   items: ChromaItem[]
@@ -143,7 +144,7 @@ export function ChromaGrid({
                 <span className="chroma-media-rim" aria-hidden="true" />
               </div>
               <div className="chroma-info">
-                <span className="chroma-title">{item.title}{item.url && <span className="sr-only">, откроется в новой вкладке</span>}</span>
+                <span className="chroma-title">{item.title}{item.url && !item.to && <span className="sr-only">, откроется в новой вкладке</span>}</span>
                 {item.subtitle && <span className="chroma-subtitle">{item.subtitle}</span>}
               </div>
               <span className="chroma-card-rim" aria-hidden="true" />
@@ -151,6 +152,7 @@ export function ChromaGrid({
             </>
           )
           const cardStyle = { '--chroma-accent': item.accent ?? 'var(--accent)' } as CSSProperties
+          if (item.to) return <Link key={item.title} className="chroma-card" data-chroma-area="" style={cardStyle} to={item.to}>{body}</Link>
           return item.url ? (
             <a key={item.title} className="chroma-card" data-chroma-area="" style={cardStyle} href={item.url} target="_blank" rel="noopener noreferrer">{body}</a>
           ) : (
