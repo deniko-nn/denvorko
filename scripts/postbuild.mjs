@@ -1,7 +1,8 @@
 // После сборки: sitemap.xml, robots.txt, 404.html и .nojekyll для GitHub Pages.
 import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 
-const { url } = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'))
+const { url, formEndpoint } = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'))
+const formOrigin = formEndpoint ? ` ${new URL(formEndpoint).origin}` : '' // адрес приёма заявок разрешаем в CSP
 const site = url.replace(/\/$/, '')
 const today = new Date().toISOString().slice(0, 10)
 
@@ -31,7 +32,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.web3forms.com",
+  `connect-src 'self'${formOrigin}`,
   "media-src 'self' data: blob:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
@@ -43,7 +44,9 @@ let pagesWithCsp = 0
 for (const file of walk('dist').filter((f) => f.endsWith('.html'))) {
   let html = readFileSync(file, 'utf8')
   if (!html.includes('<head>')) continue
-  html = html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="${csp}">`)
+  const tag = `<meta http-equiv="Content-Security-Policy" content="${csp}">`
+  // кодировка должна быть в первых 1024 байтах: переносим её сразу за <head>, CSP кладём следом
+  html = html.replace(/<meta charset=[^>]*>/, '').replace('<head>', `<head><meta charset="utf-8">${tag}`)
   if (!html.includes('<title')) html = html.replace('<head>', '<head><title>denvorko</title>')
   writeFileSync(file, html)
   pagesWithCsp++

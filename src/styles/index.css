@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Цветовая система 60/30/10 целиком на CSS-переменных: тема меняется атрибутом data-theme на <html> */
+:root,
+:root[data-theme="dark"] {
+  --bg: #0b0d12;
+  --surface: #171b24;
+  --surface-2: #202633;
+  --fg: #f3f5f9;
+  --muted: #9aa3b5;
+  --line: rgb(243 245 249 / 0.12);
+  --accent: #c5f36b;
+  --accent-ink: #0b0d12;
+  --accent-text: #c5f36b;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #eceef2;
+  --fg: #17191f;
+  --muted: #586072;
+  --line: rgb(23 25 31 / 0.12);
+  --accent: #c5f36b;
+  --accent-ink: #17191f;
+  --accent-text: #3f6b00; /* лайм на белом нечитаем, для текста и ссылок берём тёмный оттенок */
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --breakpoint-3xl: 1920px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-weight: 500; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* плавная смена темы: класс вешается на 300 мс только в момент переключения */
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease !important;
+}
+
+/* фон хиро: два мягких пятна дрейфуют только через transform */
+@keyframes drift { to { transform: translate3d(48px, 32px, 0); } }
+@keyframes float { 50% { transform: translate3d(0, -10px, 0); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes ping-dot { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+.drift { animation: drift 14s ease-in-out infinite alternate; }
+.float { animation: float 6s ease-in-out infinite; }
+.spin-slow { animation: spin-slow 40s linear infinite; }
+.ping-dot { animation: ping-dot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .drift, .float, .spin-slow, .ping-dot { animation: none; } }

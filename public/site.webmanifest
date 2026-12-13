@@ -1,11 +1,11 @@
 {
-  "name": "denvorko — веб-разработчик",
+  "name": "denvorko — digital-специалист",
   "short_name": "denvorko",
   "lang": "ru",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#140a24",
-  "theme_color": "#140a24",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
   "icons": [
     { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }

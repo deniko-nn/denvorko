@@ -1,5 +1,9 @@
 {
   "url": "https://deniko-nn.github.io/denvorko",
   "email": "hello@denvorko.com",
-  "formKey": ""
+  "formEndpoint": "",
+  "telegram": "",
+  "whatsapp": "",
+  "photo": "",
+  "social": []
 }
