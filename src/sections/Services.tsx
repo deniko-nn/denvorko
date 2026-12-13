@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { services } from '../content/services'
+import { landingFor } from '../content/landings'
 import { Section } from '../components/ui'
 import { Item, Stagger } from '../lib/motion'
 
@@ -27,9 +29,11 @@ export function Services({ onPick }: { onPick: (id: string) => void }) {
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {s.items.map((it) => <li key={it} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-sm"><Check size={14} className="text-accent-text" aria-hidden="true" />{it}</li>)}
                 </ul>
-                <a href="#contact" onClick={() => onPick(s.id)} className="mt-8 inline-flex w-fit items-center gap-1.5 pt-2 font-bold text-accent-text">
-                  подробнее <ArrowUpRight size={18} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                {(() => {
+                  const l = landingFor(s.id), cls = 'mt-8 inline-flex w-fit items-center gap-1.5 pt-2 font-bold text-accent-text', icon = <ArrowUpRight size={18} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  // у направления есть своя страница, у остальных «подробнее» ведёт к форме с выбранной услугой
+                  return l ? <Link to={`/${l.slug}/`} className={cls}>подробнее {icon}</Link> : <a href="#contact" onClick={() => onPick(s.id)} className={cls}>подробнее {icon}</a>
+                })()}
               </div>
             </article>
           </Item>

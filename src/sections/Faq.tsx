@@ -6,12 +6,12 @@ import { Section } from '../components/ui'
 import { Reveal } from '../lib/motion'
 
 /** Аккордеон: один вопрос открыт, остальные закрыты. Ответ проявляется по opacity, высота не анимируется. */
-export function Faq() {
+export function Faq({ items = faq }: { items?: typeof faq }) {
   const [open, setOpen] = useState(0)
   return (
     <Section id="faq" title="частые вопросы" className="bg-surface/40">
       <Reveal className="max-w-3xl divide-y divide-line border-y border-line">
-        {faq.map((f, i) => {
+        {items.map((f, i) => {
           const isOpen = open === i
           return (
             <div key={f.q}>
