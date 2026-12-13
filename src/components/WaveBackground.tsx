@@ -1,9 +1,9 @@
 // Лёгкий фон: две волны едут по горизонтали. Статичный SVG, анимация только transform (видеокарта, без скриптов).
-const W = 2400 // ширина = два периода сдвига: при сдвиге на половину кадр совпадает с исходным
-const wave = (base: number, amp: number, phase: number) => {
+export const W = 2400 // ширина = два периода сдвига: при сдвиге на половину кадр совпадает с исходным
+export const wave = (base: number, amp: number, phase: number, fill = false) => {
   let d = ''
   for (let x = 0; x <= W; x += 20) d += `${x ? 'L' : 'M'}${x} ${(base + amp * Math.sin((x / W) * Math.PI * 8 + phase)).toFixed(1)}`
-  return d
+  return fill ? `${d}L${W} 400L0 400Z` : d
 }
 
 export function WaveBackground() {
