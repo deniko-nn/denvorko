@@ -57,9 +57,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @keyframes drift { to { transform: translate3d(48px, 32px, 0); } }
 @keyframes float { 50% { transform: translate3d(0, -10px, 0); } }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes ping-dot { 75%, 100% { transform: scale(2.2); opacity: 0; } }
 .drift { animation: drift 14s ease-in-out infinite alternate; }
 .float { animation: float 6s ease-in-out infinite; }
 .spin-slow { animation: spin-slow 40s linear infinite; }
-.ping-dot { animation: ping-dot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
-@media (prefers-reduced-motion: reduce) { .drift, .float, .spin-slow, .ping-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .drift, .float, .spin-slow { animation: none; } }

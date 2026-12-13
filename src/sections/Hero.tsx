@@ -52,11 +52,7 @@ export function Hero() {
       <div aria-hidden="true" className="drift pointer-events-none absolute -right-40 bottom-0 size-[560px] rounded-full [animation-direction:alternate-reverse] [background:radial-gradient(closest-side,var(--accent)_0%,transparent_100%)] opacity-[0.06]" />
       <div className={`${wrap} relative grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]`}>
         <div>
-          <m.p {...fade(0.05)} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm">
-            <span className="relative grid size-2 place-items-center"><span className="ping-dot absolute size-2 rounded-full bg-accent" /><span className="size-2 rounded-full bg-accent" /></span>
-            открыт для новых проектов
-          </m.p>
-          <m.h1 {...fade(0.12)} className="mt-6 text-[clamp(2.25rem,5.6vw,5.25rem)] font-extrabold leading-[1.02] tracking-tight">
+          <m.h1 {...fade(0.05)} className="text-[clamp(2.25rem,5.6vw,5.25rem)] font-extrabold leading-[1.02] tracking-tight">
             создаю digital-решения, которые двигают бизнес вперёд
           </m.h1>
           <m.p {...fade(0.2)} className="mt-6 max-w-xl text-lg text-muted md:text-xl">
