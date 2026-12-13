@@ -24,22 +24,22 @@ export function ProjectPage({ project: p }: { project: Project }) {
           <img src={`${import.meta.env.BASE_URL}assets/projects/${p.slug}.jpg`} alt={`главная страница сайта ${p.name}`} width={1280} height={800} decoding="async" className="block w-full" />
         </Reveal>
 
-        <div className="mx-auto mt-16 grid max-w-2xl gap-14 md:mt-24">
+        <div className="mt-16 divide-y divide-line border-y border-line md:mt-24">
           {story.chapters.map((c) => (
             <Reveal key={c.title}>
-              <section>
+              <section className="grid gap-4 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
                 <h2 className="text-2xl font-extrabold md:text-3xl">{c.title}</h2>
-                <div className="mt-4 grid gap-4 text-lg leading-relaxed text-fg/90">{c.text.split('\n\n').map((t) => <p key={t}>{t}</p>)}</div>
+                <div className="grid max-w-3xl gap-4 text-lg leading-relaxed text-fg/90 md:text-xl">{c.text.split('\n\n').map((t) => <p key={t}>{t}</p>)}</div>
               </section>
             </Reveal>
           ))}
         </div>
 
-        <Reveal className="mx-auto mt-16 flex max-w-2xl flex-wrap items-center gap-4">
+        <Reveal className="mt-12 flex flex-wrap items-center gap-4">
           <Button to={p.url} target="_blank" rel="noopener noreferrer" variant="ghost">открыть сайт<ArrowUpRight size={18} aria-hidden="true" /></Button>
           <Button to="/#contact">обсудить ваш проект</Button>
         </Reveal>
-        {next && <Reveal className="mx-auto mt-16 max-w-2xl border-t border-line pt-8"><Link to={`/projects/${next.slug}/`} className="group inline-flex items-center gap-2 text-xl font-extrabold">дальше: {next.name}<ArrowUpRight size={20} aria-hidden="true" className="text-accent-text transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link></Reveal>}
+        {next && <Reveal className="mt-12 border-t border-line pt-8"><Link to={`/projects/${next.slug}/`} className="group inline-flex items-center gap-2 text-xl font-extrabold">дальше: {next.name}<ArrowUpRight size={20} aria-hidden="true" className="text-accent-text transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link></Reveal>}
       </article>
     </>
   )
