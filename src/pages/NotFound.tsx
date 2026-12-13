@@ -4,9 +4,10 @@ import { Seo } from '../components/Seo'
 import { Button } from '../components/ui'
 import { enter } from '../lib/motion'
 
+// если вы дочитали до сюда, значит, вы тоже зашли не на ту страницу. добро пожаловать в клуб.
 export function NotFound() {
   return (
-    <section className="not-found">
+    <section className="container not-found">
       <Seo title="страница не найдена — denvorko" description="такой страницы нет." path="/404/" noindex />
       <m.p {...enter(0)} className="not-found__eyebrow">ошибка 404</m.p>
       <m.div {...enter(0.05)} className="not-found__code" aria-hidden="true">

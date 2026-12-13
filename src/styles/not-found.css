@@ -1,5 +1,5 @@
 .not-found {
-  @apply mx-auto flex min-h-dvh w-full max-w-[1360px] flex-col items-start justify-center px-5 py-32 sm:px-8;
+  @apply flex min-h-dvh flex-col items-start justify-center py-32;
 }
 
 .not-found__eyebrow {
