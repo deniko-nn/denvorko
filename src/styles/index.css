@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./not-found.css";
 
 /* Цветовая система 60/30/10 целиком на CSS-переменных: тема меняется атрибутом data-theme на <html> */
 :root,

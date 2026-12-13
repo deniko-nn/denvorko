@@ -1,0 +1,42 @@
+.not-found {
+  @apply mx-auto flex min-h-dvh w-full max-w-[1360px] flex-col items-start justify-center px-5 py-32 sm:px-8;
+}
+
+.not-found__eyebrow {
+  @apply text-sm font-bold text-accent-text;
+}
+
+.not-found__code {
+  @apply mt-2 flex items-center text-[clamp(7rem,24vw,20rem)] font-extrabold leading-[0.85] tracking-tight text-fg;
+}
+
+.not-found__zero {
+  @apply inline-block -rotate-12 text-accent-text;
+  animation: float 6s ease-in-out infinite;
+}
+
+.not-found__title {
+  @apply mt-8 max-w-2xl text-4xl font-extrabold md:text-6xl;
+}
+
+.not-found__text {
+  @apply mt-4 max-w-lg text-lg text-muted;
+}
+
+.not-found__actions {
+  @apply mt-8 flex flex-wrap items-center gap-3;
+}
+
+.not-found__hint {
+  @apply mt-10 max-w-lg text-sm text-muted;
+}
+
+.not-found__hint a {
+  @apply font-bold text-accent-text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found__zero {
+    animation: none;
+  }
+}

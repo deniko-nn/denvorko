@@ -1,15 +1,26 @@
-import { Seo } from '../components/Seo'
 import { m } from 'framer-motion'
-import { Button, wrap } from '../components/ui'
+import site from '../../site.config.json'
+import { Seo } from '../components/Seo'
+import { Button } from '../components/ui'
 import { enter } from '../lib/motion'
 
 export function NotFound() {
   return (
-    <section className={`${wrap} flex min-h-dvh flex-col items-start justify-center gap-6 py-32`}>
+    <section className="not-found">
       <Seo title="страница не найдена — denvorko" description="такой страницы нет." path="/404/" noindex />
-      <m.h1 {...enter(0)} className="text-5xl font-extrabold md:text-7xl">страницы нет</m.h1>
-      <m.p {...enter(0.08)} className="max-w-md text-lg text-muted">возможно, ссылка устарела или в адресе опечатка.</m.p>
-      <Button to="/">на главную</Button>
+      <m.p {...enter(0)} className="not-found__eyebrow">ошибка 404</m.p>
+      <m.div {...enter(0.05)} className="not-found__code" aria-hidden="true">
+        <span>4</span>
+        <span className="not-found__zero">0</span>
+        <span>4</span>
+      </m.div>
+      <m.h1 {...enter(0.1)} className="not-found__title">эта страница ушла в отпуск</m.h1>
+      <m.p {...enter(0.15)} className="not-found__text">адрес не оставила и вернётся неизвестно когда. зато вы здесь, а значит, можно вернуться на главную или рассказать мне о своей задаче.</m.p>
+      <m.div {...enter(0.2)} className="not-found__actions">
+        <Button to="/">на главную</Button>
+        <Button to="/#contact" variant="ghost">обсудить проект</Button>
+      </m.div>
+      <p className="not-found__hint">наткнулись на битую ссылку на моём сайте? напишите на <a href={`mailto:${site.email}`}>{site.email}</a>, починю быстрее, чем остынет кофе.</p>
     </section>
   )
 }
