@@ -17,7 +17,7 @@ export function ServicePage({ slug }: { slug: string }) {
       <p className="sp__term">срок: {s.term}</p>
       <div className="sp__pkgs">
         {s.packages.map((p, i) => (
-          <PixelCard key={p.name} className={`pkg${i === 2 ? ' pkg--top' : ''}`} colors={i === 2 ? ['#f2f1ed', '#a1a1aa', '#710014'] : ['#161616', '#710014', '#8a8a86']} glowColor="#710014" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={0} clickPulse intro={false} theme={i === 2 ? 'dark' : 'light'}>
+          <PixelCard key={p.name} className={`pkg${i === 2 ? ' pkg--top' : ''}`} colors={i === 2 ? ['#140a24', '#7a3a1a', '#ffb088'] : ['#1f1236', '#ff6b1a', '#7c6aa6']} glowColor="#ff6b1a" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={0} clickPulse intro={false} theme={i === 2 ? 'dark' : 'light'}>
             <div className="pkg__in">
               <span className="pkg__level" role="img" aria-label={`уровень ${i + 1} из 3`}>
                 {[0, 1, 2].map((n) => <i key={n} data-on={n <= i ? '' : undefined} />)}

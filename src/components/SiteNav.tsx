@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { nav } from '../data/site'
 import GooeyNav from './GooeyNav'
 
@@ -32,5 +32,10 @@ export function SiteNav() {
   }
 
   const active = pathname.startsWith('/about') ? 3 : pathname.startsWith('/contact') ? 4 : pathname.startsWith('/services') ? 1 : section
-  return <GooeyNav items={items} activeIndex={active} theme="light" onChange={(_: number, item: { href: string }) => go(item.href)} />
+  return (
+    <>
+      <GooeyNav items={items} activeIndex={active} theme="dark" color="#ff6b1a" activeTextColor="#140a24" onChange={(_: number, item: { href: string }) => go(item.href)} />
+      <Link className="top__cta cursor-target" to="/contact">заявка</Link>
+    </>
+  )
 }

@@ -12,7 +12,7 @@ const spoken = (ds: number) => (ds < 600 ? `${(ds / 10).toFixed(1)} с` : `${Mat
 
 export default function LatticeLoader({
   label = 'denvorko', doneLabel = 'готово за', errorLabel = 'сбой через', status = 'working',
-  shape = 'round', color = 'currentColor', doneColor = '#710014', errorColor = '#710014',
+  shape = 'round', color = 'currentColor', doneColor = '#ff6b1a', errorColor = '#ff6b1a',
   cellSize = 6, gap = 2, fontSize = 14, step = 90, idleOpacity = 0.15, glow = false, glowColor = '',
   showTimer = true, className = '', style,
 }: any) {

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { SiteNav } from './SiteNav'
 import TargetCursor from './TargetCursor'
-import { OrbitBackground } from './OrbitBackground'
+import { WaveBackground } from './WaveBackground'
 import { Preloader } from './Preloader'
 import { Footer } from './Footer'
 
@@ -24,7 +24,7 @@ export function Layout() {
     <>
       <Preloader />
       <TargetCursor spinDuration={2} hideDefaultCursor parallaxOn />
-      <div className="holo" aria-hidden="true"><OrbitBackground /></div>
+      <div className="holo" aria-hidden="true"><WaveBackground /></div>
       <header className="top"><SiteNav /></header>
       <main><Outlet /></main>
       <Footer />

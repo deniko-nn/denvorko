@@ -63,24 +63,6 @@ function useTyped(lines: string[]) {
   return typed
 }
 
-/** Текст и кнопка берут левый край и ширину у навигации (CSS-переменные --nav-l и --nav-w) и не выходят за её длину. */
-function useNavBox() {
-  useEffect(() => {
-    const nav = document.querySelector('.gooey-nav')
-    if (!nav) return
-    const root = document.documentElement.style
-    const sync = () => {
-      const r = nav.getBoundingClientRect()
-      root.setProperty('--nav-l', `${r.left}px`)
-      root.setProperty('--nav-w', `${r.width}px`)
-    }
-    sync()
-    const ro = new ResizeObserver(sync)
-    ro.observe(nav)
-    return () => ro.disconnect()
-  }, [])
-}
-
 const goNext = () => document.getElementById('services')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 
 /** Одна бегущая строка. Напечатанная часть и ещё не напечатанная (прозрачная) лежат в одном потоке: перенос строк и выравнивание по правому краю не прыгают.
@@ -105,16 +87,15 @@ export function Home() {
   const LINES = desktop ? DESKTOP : MOBILE
   const typed = useTyped(LINES)
   const done = typed[1] >= LINES[1].length // кнопка только после того, как текст целиком открылся
-  useNavBox()
   return (
     <>
     <Seo title="denvorko — разработка сайтов и продвижение" description="дэн: делаю сайты под ключ и занимаюсь seo. лендинги, сайты компаний, интернет-магазины, веб-приложения." path="/" />
-    <LazyPlanet height="100svh" params={desktop ? { ink: '#161616', background: '#f2f1ed', center: [0.74, 0.5], size: 0.8 } : { ink: '#161616', background: '#f2f1ed' }}>
+    <LazyPlanet height="100svh" params={desktop ? { ink: '#efe9fb', background: '#140a24', center: [0.74, 0.5], size: 0.8 } : { ink: '#efe9fb', background: '#140a24' }}>
       <div className="copy">
         <Line tag="h1" className="copy__title" text={LINES[0]} count={typed[0]} />
         <Line tag="p" className="copy__text" text={LINES[1]} count={typed[1]} />
         <div className={`copy__btn${done ? ' copy__btn--on' : ''}`} inert={!done}>
-          <StarBorder className="cursor-target" color="#710014" trailColor="#710014" duration={6} direction="clockwise" stars={1} trailLength={0.3} thickness={1} radius={12} glow={0.7} hover="lap" sparkle clickPulse theme="light" backgroundColor="#161616" textColor="#f2f1ed" onClick={goNext}>
+          <StarBorder className="cursor-target" color="#ff6b1a" trailColor="#ff6b1a" duration={6} direction="clockwise" stars={1} trailLength={0.3} thickness={1} radius={12} glow={0.7} hover="lap" sparkle clickPulse theme="dark" backgroundColor="#ff6b1a" textColor="#140a24" onClick={goNext}>
             полетели
           </StarBorder>
         </div>
