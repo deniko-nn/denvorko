@@ -15,6 +15,11 @@ writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}/si
 writeFileSync('dist/.nojekyll', '')
 if (!existsSync('dist/404.html') && existsSync('dist/404/index.html')) copyFileSync('dist/404/index.html', 'dist/404.html')
 
+const joke = '<!-- если вы открыли исходник 404-й страницы, значит, вы тоже зашли не туда. добро пожаловать в клуб. -->'
+for (const f of ['dist/404.html', 'dist/404/index.html']) {
+  if (existsSync(f)) writeFileSync(f, readFileSync(f, 'utf8').replace('<body>', `<body>\n${joke}`))
+}
+
 const walk = (dir) => readdirSync(dir).flatMap((n) => {
   const p = `${dir}/${n}`
   return statSync(p).isDirectory() ? walk(p) : [p]
