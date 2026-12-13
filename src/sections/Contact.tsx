@@ -8,11 +8,11 @@ import { Reveal } from '../lib/motion'
 import { validate } from '../lib/validate'
 import type { Errors } from '../lib/validate'
 
-type Status = 'idle' | 'sending' | 'done' | 'error' | 'mail'
+type Status = 'idle' | 'sending' | 'done' | 'error'
 
 const field = 'w-full rounded-md border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-muted/70 transition-colors duration-150 focus-visible:border-accent-text focus-visible:outline-none aria-[invalid=true]:border-red-500'
 
-/** Заявка уходит на site.config.json → formEndpoint (JSON POST). Пока адрес не задан, открывается письмо с готовым текстом. */
+/** Заявка уходит JSON-запросом на site.config.json → formEndpoint (Worker из папки worker/ пересылает её в Telegram). */
 export function Contact({ service, onService }: { service: string; onService: (id: string) => void }) {
   const [v, setV] = useState({ name: '', contact: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
@@ -30,11 +30,7 @@ export function Contact({ service, onService }: { service: string; onService: (i
     setErrors(found)
     if (Object.keys(found).length) { (e.currentTarget.querySelector('[aria-invalid=true]') as HTMLElement | null)?.focus(); return }
     const body = { ...v, service: label, page: location.href }
-    if (!site.formEndpoint) {
-      location.href = `mailto:${site.email}?subject=${encodeURIComponent('заявка с сайта')}&body=${encodeURIComponent(`имя: ${v.name}\nконтакт: ${v.contact}\nнаправление: ${label}\n\n${v.message}`)}`
-      setStatus('mail') // без почтовой программы ничего не откроется, поэтому говорим об этом явно
-      return
-    }
+    if (!site.formEndpoint) { setStatus('error'); return } // адрес приёма заявок не задан: честно говорим, что не отправилось
     setStatus('sending')
     try {
       const r = await fetch(site.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) })
@@ -90,7 +86,6 @@ export function Contact({ service, onService }: { service: string; onService: (i
             </button>
             <div role="status" aria-live="polite">
               {status === 'done' && <p className="rounded-md bg-accent/15 p-4 text-accent-text">заявка отправлена. отвечу в ближайшее время.</p>}
-              {status === 'mail' && <p className="rounded-md bg-surface-2 p-4">открылось письмо с вашей заявкой. если оно не открылось, напишите на <a className="font-bold text-accent-text" href={`mailto:${site.email}`}>{site.email}</a>.</p>}
               {status === 'error' && <p className="rounded-md bg-red-500/10 p-4 text-red-500">не удалось отправить. попробуйте ещё раз или напишите на {site.email}.</p>}
             </div>
           </form>
