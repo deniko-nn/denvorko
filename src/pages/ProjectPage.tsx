@@ -5,7 +5,19 @@ import { Seo } from '../components/Seo'
 import { Button } from '../components/ui'
 import { Reveal, enter } from '../lib/motion'
 import { projects } from '../content/projects'
-import type { Project } from '../content/projects'
+import type { Project, Shot } from '../content/projects'
+
+function Figure({ shot, tag }: { shot: Shot; tag?: 'before' | 'after' }) {
+  return (
+    <figure className="project__figure">
+      <img src={`${import.meta.env.BASE_URL}assets/projects/${shot.src}`} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" className="project__figure-img" />
+      <figcaption className="project__figcaption">
+        {tag && <span className={tag === 'after' ? 'project__tag project__tag--after' : 'project__tag'}>{tag === 'after' ? 'стало' : 'было'}</span>}
+        {shot.caption}
+      </figcaption>
+    </figure>
+  )
+}
 
 export function ProjectPage({ project: p }: { project: Project }) {
   const story = p.story!
@@ -34,6 +46,38 @@ export function ProjectPage({ project: p }: { project: Project }) {
             </Reveal>
           ))}
         </div>
+
+        {story.facts && (
+          <Reveal className="project__block">
+            <h2 className="project__subtitle">в цифрах</h2>
+            <table className="project__facts">
+              <thead><tr><th scope="col">главная страница</th><th scope="col">Tilda</th><th scope="col">код</th></tr></thead>
+              <tbody>
+                {story.facts.map((f) => <tr key={f.name}><th scope="row">{f.name}</th><td>{f.before}</td><td className="project__facts-after">{f.after}</td></tr>)}
+              </tbody>
+            </table>
+            <p className="project__note">замеры в Chromium без кэша, декабрь 2026. вес считается без сжатия, время зависит от канала, это ориентир.</p>
+          </Reveal>
+        )}
+
+        {story.compare && (
+          <div className="project__block">
+            <Reveal><h2 className="project__subtitle">было и стало</h2></Reveal>
+            {story.compare.map((pair) => (
+              <Reveal key={pair.after.src} className={pair.phone ? 'project__pair project__pair--phone' : 'project__pair'}>
+                <Figure shot={pair.before} tag="before" />
+                <Figure shot={pair.after} tag="after" />
+              </Reveal>
+            ))}
+          </div>
+        )}
+
+        {story.shots && (
+          <div className="project__block">
+            <Reveal><h2 className="project__subtitle">что внутри нового сайта</h2></Reveal>
+            <Reveal className="project__shots">{story.shots.map((x) => <Figure key={x.src} shot={x} />)}</Reveal>
+          </div>
+        )}
 
         <Reveal className="project__actions">
           <Button to={p.url} target="_blank" rel="noopener noreferrer" variant="ghost">открыть сайт<ArrowUpRight size={18} aria-hidden="true" /></Button>

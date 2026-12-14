@@ -134,6 +134,71 @@
   @apply grid max-w-3xl gap-4 text-lg leading-relaxed text-fg/90 md:text-xl;
 }
 
+.project__block {
+  @apply mt-16 md:mt-24;
+}
+
+.project__subtitle {
+  @apply text-2xl font-extrabold md:text-3xl;
+}
+
+.project__facts {
+  @apply mt-8 w-full max-w-3xl border-collapse text-left text-base md:text-lg;
+}
+
+.project__facts th,
+.project__facts td {
+  @apply border-b border-line py-3 pr-4 align-top;
+}
+
+.project__facts thead th {
+  @apply border-t border-line text-sm font-bold text-muted;
+}
+
+.project__facts tbody th {
+  @apply font-bold;
+}
+
+.project__facts-after {
+  @apply font-extrabold text-accent-text;
+}
+
+.project__note {
+  @apply mt-4 max-w-3xl text-sm text-muted;
+}
+
+.project__pair {
+  @apply mt-8 grid gap-6 md:grid-cols-2;
+}
+
+.project__pair--phone {
+  @apply max-w-xl grid-cols-2 gap-4;
+}
+
+.project__shots {
+  @apply mt-8 grid items-start gap-6 md:grid-cols-2;
+}
+
+.project__shots .project__figure:first-child {
+  @apply md:row-span-2;
+}
+
+.project__figure-img {
+  @apply block h-auto w-full rounded-lg border border-line;
+}
+
+.project__figcaption {
+  @apply mt-3 flex flex-wrap items-center gap-2 text-sm text-muted;
+}
+
+.project__tag {
+  @apply rounded-full border border-line px-3 py-1 text-xs font-bold text-fg;
+}
+
+.project__tag--after {
+  @apply border-accent bg-accent text-accent-ink;
+}
+
 .project__actions {
   @apply mt-12 flex flex-wrap items-center gap-4;
 }
