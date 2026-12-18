@@ -56,7 +56,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
                 {story.facts.map((f) => <tr key={f.name}><th scope="row">{f.name}</th><td>{f.before}</td><td className="project__facts-after">{f.after}</td></tr>)}
               </tbody>
             </table>
-            <p className="project__note">замеры в Chromium без кэша, декабрь 2026. вес считается без сжатия, время зависит от канала, это ориентир.</p>
+            <p className="project__note">замеры 14 декабря 2026 в Chromium без кэша: старый сайт на Tilda перед переездом и новый. вес считается без сжатия, время зависит от канала, это ориентир.</p>
           </Reveal>
         )}
 
@@ -70,6 +70,16 @@ export function ProjectPage({ project: p }: { project: Project }) {
               </Reveal>
             ))}
           </div>
+        )}
+
+        {story.audit && (
+          <Reveal className="project__block">
+            <h2 className="project__subtitle">как проверен новый сайт</h2>
+            <dl className="project__audit">
+              {story.audit.map((x) => <div key={x.name} className="project__audit-row"><dt>{x.name}</dt><dd>{x.value}</dd></div>)}
+            </dl>
+            <p className="project__note">проверка рабочего сайта avtobit24.kz в декабре 2026: замеры Chromium, разбор заголовков ответа и разметки всех десяти страниц.</p>
+          </Reveal>
         )}
 
         {story.shots && (

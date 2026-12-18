@@ -167,6 +167,22 @@
   @apply mt-4 max-w-3xl text-sm text-muted;
 }
 
+.project__audit {
+  @apply mt-8 max-w-3xl border-t border-line;
+}
+
+.project__audit-row {
+  @apply grid gap-1 border-b border-line py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-6;
+}
+
+.project__audit-row dt {
+  @apply font-bold;
+}
+
+.project__audit-row dd {
+  @apply text-muted;
+}
+
 .project__pair {
   @apply mt-8 grid gap-6 md:grid-cols-2;
 }
@@ -177,10 +193,6 @@
 
 .project__shots {
   @apply mt-8 grid items-start gap-6 md:grid-cols-2;
-}
-
-.project__shots .project__figure:first-child {
-  @apply md:row-span-2;
 }
 
 .project__figure-img {
