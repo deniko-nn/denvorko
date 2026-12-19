@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom'
 import site from '../../site.config.json'
 import { nav } from '../content/text'
 import { AsciiNight } from './AsciiNight'
+import { CopyEmail } from './CopyEmail'
 import { Button, Logo } from './ui'
 
 export function Footer() {
   const links = [
-    { label: site.email, href: `mailto:${site.email}` },
     site.telegram && { label: 'telegram', href: site.telegram },
     site.whatsapp && { label: 'whatsapp', href: site.whatsapp },
   ].filter(Boolean) as { label: string; href: string }[]
@@ -21,6 +21,7 @@ export function Footer() {
         <p className="footer__lead">сайты, интеграции, реклама и seo. расскажите задачу, отвечу в течение дня.</p>
         <div className="footer__actions">
           <Button to="/#contact">обсудить проект</Button>
+          <CopyEmail className="footer__contact" />
           {links.map(({ label, href }) => (
             <a key={href} href={href} className="footer__contact">{label}</a>
           ))}

@@ -1,5 +1,5 @@
 import { m } from 'framer-motion'
-import site from '../../site.config.json'
+import { CopyEmail } from '../components/CopyEmail'
 import { Seo } from '../components/Seo'
 import { Button } from '../components/ui'
 import { enter } from '../lib/motion'
@@ -21,7 +21,7 @@ export function NotFound() {
         <Button to="/">на главную</Button>
         <Button to="/#contact" variant="ghost">обсудить проект</Button>
       </m.div>
-      <p className="not-found__hint">наткнулись на битую ссылку на моём сайте? напишите на <a href={`mailto:${site.email}`}>{site.email}</a>, починю быстрее, чем остынет кофе.</p>
+      <p className="not-found__hint">наткнулись на битую ссылку на моём сайте? напишите на <CopyEmail />, починю быстрее, чем остынет кофе.</p>
     </section>
   )
 }

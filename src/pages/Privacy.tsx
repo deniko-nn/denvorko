@@ -1,4 +1,4 @@
-import site from '../../site.config.json'
+import { CopyEmail } from '../components/CopyEmail'
 import { Seo } from '../components/Seo'
 import { m } from 'framer-motion'
 import { enter } from '../lib/motion'
@@ -12,7 +12,7 @@ export function Privacy() {
         <p>сайт собирает только данные, которые вы указываете в форме заявки: имя, контакт для связи, выбранное направление и описание задачи.</p>
         <p>эти данные используются, чтобы связаться с вами и обсудить проект. они не продаются и не передаются третьим лицам, кроме сервиса, который принимает заявки с формы.</p>
         <p>сайт не использует рекламные трекеры. браузер хранит только выбранную тему оформления.</p>
-        <p>чтобы удалить свои данные или задать вопрос о них, напишите на <a className="privacy__link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p>чтобы удалить свои данные или задать вопрос о них, напишите на <CopyEmail className="privacy__link" />.</p>
       </m.div>
     </section>
   )

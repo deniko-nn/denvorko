@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Loader2, Mail, MessageCircle, Send } from 'lucide-react'
 import site from '../../site.config.json'
 import { services } from '../content/services'
+import { CopyEmail } from '../components/CopyEmail'
 import { Button, Section } from '../components/ui'
 import { Reveal } from '../lib/motion'
 
@@ -48,7 +49,7 @@ export function Contact({ service, onService }: { service: string; onService: (i
         <Reveal className="contact__direct">
           <Button to="#contact-form" onClick={(e) => { e.preventDefault(); nameRef.current?.focus() }}>обсудить проект</Button>
           {direct.map(({ label: l, href, icon: Icon }) => <Button key={href} to={href} variant="ghost" target="_blank" rel="noopener noreferrer"><Icon size={18} aria-hidden="true" />{l}</Button>)}
-          <a href={`mailto:${site.email}`} className="contact__email"><Mail size={20} className="contact__email-icon" aria-hidden="true" />{site.email}</a>
+          <CopyEmail className="contact__email"><Mail size={20} className="contact__email-icon" aria-hidden="true" /></CopyEmail>
         </Reveal>
         <Reveal>
           <form id="contact-form" onSubmit={submit} noValidate className="form">
